@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Stride by CapitalSense</title>
+  <desc id="desc">Build your investing practice with Stride.</desc>
+  <rect width="1200" height="630" fill="#f7f4eb"/>
+  <circle cx="1010" cy="125" r="270" fill="#d9f58b" opacity=".75"/>
+  <circle cx="1050" cy="570" r="260" fill="#f4511e" opacity=".9"/>
+  <text x="80" y="165" fill="#173b34" font-family="Arial, sans-serif" font-size="42" font-weight="700">CapitalSense</text>
+  <text x="80" y="340" fill="#242421" font-family="Arial, sans-serif" font-size="132" font-weight="800">Stride</text>
+  <text x="80" y="420" fill="#555750" font-family="Arial, sans-serif" font-size="42">Build your investing practice.</text>
+  <path d="M845 195h135M980 195l-48-48M980 195l-48 48" fill="none" stroke="#173b34" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

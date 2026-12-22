@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const ts=require('typescript');
+const source=fs.readFileSync('lib/stride-domain.ts','utf8');
+const output=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const domain={exports:{}};new Function('exports',output)(domain.exports);
+const {emptyWorkspace,foundationAssessment,projectGoal,todayPriority,nextSmartQuestion}=domain.exports;
+
+assert.equal(todayPriority(emptyWorkspace).kind,'foundation');
+assert.equal(nextSmartQuestion(emptyWorkspace.foundation).key,'essentials');
+const protectedBase={monthlyIncome:100000,essentials:40000,debtEmi:10000,liquidSavings:250000,dependants:0,incomeStability:'stable',provenance:{}};
+assert.equal(foundationAssessment(protectedBase).state,'Protected');
+const goal={id:'g',name:'Home',target:2000000,targetBasis:'future',deadline:'2031-11-30',currentSavings:300000,monthlyContribution:20000,annualReturn:8,inflation:6,status:'active',createdAt:'2026-11-30',updatedAt:'2026-11-30'};
+const projection=projectGoal(goal);
+assert(projection.target===2000000);
+assert(projection.corpus>goal.currentSavings);
+assert(projection.requiredMonthly>=0);
+const priority=todayPriority({...emptyWorkspace,foundation:protectedBase,goals:[goal]});
+assert.equal(priority.kind,'goal');
+assert(priority.reason.includes('Compare contribution, time and target'));
+console.log('PASS: foundation, goal projection and next-action rules remain deterministic.');

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Stride</title>
+  <rect width="128" height="128" rx="30" fill="#173b34"/>
+  <path d="M40 35c10 0 17 8 17 18S50 71 40 71 23 63 23 53s7-18 17-18Zm45 22c10 0 17 8 17 18S95 93 85 93 68 85 68 75s7-18 17-18Z" fill="#d9f58b"/>
+  <path d="M51 62 71 72M57 47l30 9" stroke="#f7f4eb" stroke-width="9" stroke-linecap="round"/>
+</svg>

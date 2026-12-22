@@ -43,7 +43,7 @@ export function ruleGuideAnswer(prompt:RuleGuidePrompt,answers:string[]){
  if(prompt==='affordability'){
   if(debt)text='Expensive debt can consume a dependable return through interest costs. Compare its cost and repayment needs before committing money that may be difficult to access.';
   else if(variable)text='With variable income, base a contribution on a conservative month and keep room for essential expenses. A flexible or paused contribution is better than one that creates pressure.';
-  else if(uncertain)text='Do not guess at affordability. Review income, essentials, debt payments, near-term expenses and emergency savings first; the remainder—not a promotional minimum—is the useful starting point.';
+  else if(uncertain)text='Do not guess at affordability. Review income, essentials, debt payments, near-term expenses and emergency savings first; the remainder, not a promotional minimum, is the useful starting point.';
   else text='A stable surplus is a positive starting point, not an instruction to invest all of it. Keep room for essentials, near-term goals and unexpected expenses before deciding an amount.';
  }
  if(prompt==='market-fall'){
