@@ -9,7 +9,7 @@ type Actions={saving:boolean;message:string;updateFoundation:(value:Foundation)=
 const money=(value:string)=>Math.max(0,Number(value.replace(/,/g,""))||0);
 const futureDate=()=>{const date=new Date();date.setFullYear(date.getFullYear()+5);return date.toISOString().slice(0,10)};
 
-export function TodayView({workspace,actions,onGoals,onLearn,onCamera,onSignIn,signedIn}:{workspace:Workspace;actions:Actions;onGoals:()=>void;onLearn:()=>void;onCamera:()=>void;onSignIn:()=>void;signedIn:boolean}){
+export function TodayView({workspace,actions,onGoals,onLearn,onCamera,onReview,onSignIn,signedIn}:{workspace:Workspace;actions:Actions;onGoals:()=>void;onLearn:()=>void;onCamera:()=>void;onReview:()=>void;onSignIn:()=>void;signedIn:boolean}){
   const priority=todayPriority(workspace);const assessment=foundationAssessment(workspace.foundation);const habit=priority.habitId?workspace.habits.find(item=>item.id===priority.habitId):null;
   const act=()=>{if(priority.kind==="habit"&&habit)void actions.markDone(habit.id);else onGoals()};
   return <WorkspacePage eyebrow="Today" title="One useful move. Then get on with your day." intro="Stride connects your goals, financial habits and learning so the next action stays clear.">
@@ -20,7 +20,7 @@ export function TodayView({workspace,actions,onGoals,onLearn,onCamera,onSignIn,s
     <section className={styles.todayRow}>
       <button className={styles.smallCard} onClick={onCamera}><Camera/><span><b>Capture the moment</b><small>Keep a private note, goal update or lesson.</small></span></button>
       <button className={styles.smallCard} onClick={onLearn}><BookOpen/><span><b>Learn for this decision</b><small>Open one useful explanation, not a content feed.</small></span></button>
-      <button className={styles.smallCard} onClick={()=>void actions.completeReview()}><RefreshCw/><span><b>Monthly reset</b><small>Review changes without rebuilding the plan.</small></span></button>
+      <button className={styles.smallCard} onClick={onReview}><RefreshCw/><span><b>Review my progress</b><small>See your foundation, goals and next step.</small></span></button>
     </section>
     {!signedIn&&<div className={styles.syncPrompt}><Sparkles size={19}/><span><b>Keep your plan between devices.</b> Sign in once and Stride will remember goals, actions and reviews.</span><button onClick={onSignIn}>Sign in</button></div>}
     {actions.message&&<p className={styles.status}>{actions.message}</p>}

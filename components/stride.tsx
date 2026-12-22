@@ -335,6 +335,8 @@ export default function Stride() {
     const syncHash = () => {
       const destination = destinations[window.location.hash];
       if (destination) setTab(destination);
+      if (window.location.hash === "#account") setYouDetail("account");
+      if (window.location.hash === "#you") setYouDetail("report");
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -908,7 +910,7 @@ export default function Stride() {
             </button>
           </div>
         </header>
-        <main>
+        <main id="main-content" tabIndex={-1}>
           {tab === "Invest" ? (
             <AssetPlusOnboarding
               back={() => {
@@ -942,6 +944,7 @@ export default function Stride() {
               onSignIn={() => setModal("account")}
               onGoals={() => { setTab("Goals"); window.scrollTo({ top: 0 }); }}
               onLearn={() => { setLearnDetail("hub"); setTab("Funds"); window.scrollTo({ top: 0 }); }}
+              onReview={() => { setYouDetail("report"); setTab("Account"); window.scrollTo({ top: 0 }); }}
               onCamera={() => setModal("post")}
             />
           ) : tab === "Account" ? youDetail === "account" ? (
