@@ -22,3 +22,20 @@ test('fixed upstream and matching scheme required',async()=>{
   assert.equal((await navHistory(request,'101762',funds,async()=>new Response('',{status:429}))).status,429);
   assert.equal((await navHistory(request,'101762',funds,async()=>{throw Error()})).status,503);
 });
+
+test('a provider outage returns a marked, uncached local backup only for a mapped fund', async () => {
+  const {default:worker}=await import('../cloudflare/worker.mjs');
+  const original = globalThis.fetch;
+  try {
+    globalThis.fetch=async()=>new Response('offline',{status:503});
+    const env={ASSETS:{fetch:async url=>{
+      assert.equal(url.pathname,'/nav-backup/101762.json');
+      return Response.json({backup:true});
+    }}};
+    const r=await worker.fetch(request,env);
+    assert.equal(r.headers.get('X-NAV-Source'),'backup');
+    assert.equal(r.headers.get('Cache-Control'),'no-store');
+    assert.equal((await r.json()).backup,true);
+    assert.equal((await worker.fetch(new Request('https://example.com/stride/api/mf/123456/'),env)).status,404);
+  } finally {globalThis.fetch=original;}
+});

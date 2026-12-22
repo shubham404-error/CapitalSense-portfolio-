@@ -12,7 +12,7 @@ export async function searchMfapi(query:string,signal:AbortSignal){if(query.trim
 export async function latestMfapi(code:string,signal:AbortSignal){if(!/^\d{4,9}$/.test(code))throw Error('Choose a valid scheme code.');let response=await mfFetch(MFAPI_BASE+'/mf/'+code+'/latest',signal);if(response.status===404)response=await mfFetch(MFAPI_BASE+'/mf/'+code,signal);if(!response.ok)throw Error(response.status===429?'MFAPI is rate limiting requests. Please wait and retry.':`MFAPI returned HTTP ${response.status}. Please retry later.`);return parseNav(await response.json(),code)}
 
 export type NavPoint={date:string;nav:number};
-export type NavHistory=NavSnapshot & {points:NavPoint[]};
+export type NavHistory=NavSnapshot & {points:NavPoint[]; backup?:boolean};
 export type NavMetric={label:string;value:number;annualized:boolean};
 export type NavMetrics={returns:NavMetric[];annualizedVolatility:number|null;maxDrawdown:number|null;inceptionDate:string};
 export function parseHistory(value:unknown,code:string,now=Date.now()):NavHistory{
@@ -34,7 +34,11 @@ export async function historyMfapi(code:string,signal:AbortSignal):Promise<NavHi
      if (signal.aborted) throw err;
      if (err instanceof Error && err.message.includes('rate limiting')) throw err;
    }
-   if (body !== undefined) return parseHistory(body,code);
+   if (body !== undefined) {
+     const history = parseHistory(body,code);
+     if ((body as {backup?:boolean})?.backup === true) history.backup = true;
+     return history;
+   }
  }
  return parseHistory(await json(MFAPI_BASE+'/mf/'+code,signal),code);
 }

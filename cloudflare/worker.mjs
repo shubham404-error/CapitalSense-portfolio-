@@ -47,7 +47,16 @@ export default {
     const url = new URL(request.url);
 
     const match = url.pathname.match(/^\/stride\/api\/mf\/(\d{4,9})\/?$/);
-    if (match) return navHistory(request, match[1], mapping.funds);
+    if (match) {
+      const live = await navHistory(request, match[1], mapping.funds);
+      if (live.status < 500 && live.status !== 429) return live;
+      // Provider unavailable. Expose a dated backup, never synthetic prices.
+      const saved = await env.ASSETS.fetch(new URL('/nav-backup/' + match[1] + '.json', url));
+      if (!saved.ok || !saved.headers.get('content-type')?.includes('json')) return live;
+      return new Response(saved.body, {headers:{
+        'Content-Type':'application/json','Cache-Control':'no-store','X-NAV-Source':'backup'
+      }});
+    }
 
     if (url.pathname === GUIDE_PATH) {
       return guide(request, env);

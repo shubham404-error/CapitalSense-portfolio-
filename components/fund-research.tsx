@@ -424,7 +424,7 @@ export default function FundResearch({ onInvest }: { onInvest: () => void }) {
               <section className="mfapi-snapshot">
                 <h3>{snapshot.name}</h3>
                 <div className="fund-detail-nav">
-                  <span>Latest available published NAV · MFAPI</span>
+                  <span>{snapshot.backup ? "Saved NAV · live feed unavailable" : "Latest available published NAV · MFAPI"}</span>
                   <strong>
                     {new Intl.NumberFormat("en-IN", {
                       style: "currency",

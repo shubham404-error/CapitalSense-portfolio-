@@ -455,6 +455,14 @@ export default function FundCart({
                 Loading selected funds’ NAV histories only…
               </div>
             )}
+            {cart.map(fund => {
+              const saved = histories[fund.schemeCode];
+              return saved?.backup ? (
+                <p key={fund.schemeCode} className="fund-warning" role="status">
+                  {saved.name} uses saved NAV history through {saved.date}. Live data is unavailable.
+                </p>
+              ) : null;
+            })}
             {Object.keys(historyErrors).length > 0 && (
               <div className="cart-error" role="alert">
                 Could not load every selected scheme.{" "}
