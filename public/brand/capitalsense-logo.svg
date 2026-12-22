@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title id="title">CapitalSense editorial contrast wordmark</title>
+  <desc id="desc">Capital in a restrained sans serif paired with an italic editorial Sense and an orange full stop.</desc>
+  <g fill="#173B34">
+    <text x="70" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="190" font-weight="350" letter-spacing="-8">Capital</text>
+    <text x="650" y="278" font-family="Georgia, Cambria, serif" font-size="196" font-weight="700" font-style="italic" letter-spacing="-10">Sense</text>
+  </g>
+  <circle cx="1282" cy="255" r="22" fill="#D97846"/>
+</svg>

@@ -5,13 +5,19 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:worker": "next build",
+    "preview:worker": "npm run build:worker && wrangler dev",
+    "deploy:worker": "npm run build:worker && wrangler deploy",
+    "check:worker": "npm run typecheck && npm run build:worker && wrangler deploy --dry-run",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "publication:kit": "node scripts/create-publication-kit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
+    "@supabase/supabase-js": "2.118.0",
     "lucide-react": "^0.468.0",
-    "next": "^16.4.3",
+    "next": "16.4.6",
     "next-themes": "^0.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -20,7 +26,8 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "wrangler": "4.158.0"
   },
   "engines": {
     "node": ">=24.22.2 <25",

@@ -9,7 +9,7 @@ export default function Connect(){return <main className="inner-page page-connec
 
 <div className="inner-cards" data-reveal="up">
 <article><span className="eyebrow">01 / BUILDING A PLAN</span><h2>I want to start or organise my mutual fund investing.</h2><p>Begin with the goal, time horizon, expected contributions and the questions you want answered.</p><WhatsAppCta className="text-link">Ask about a plan</WhatsAppCta></article>
-<article><span className="eyebrow">02 / REVIEWING A PORTFOLIO</span><h2>I want to understand my existing mutual fund holdings.</h2><p>Start with a broad description of the portfolio and the issue you want to examine—such as overlap, concentration, costs or goal alignment.</p><WhatsAppCta className="text-link">Ask about a portfolio</WhatsAppCta></article>
+<article><span className="eyebrow">02 / REVIEWING A PORTFOLIO</span><h2>I want to understand my existing mutual fund holdings.</h2><p>Start with a broad description of the portfolio and the issue you want to examine, such as overlap, concentration, costs or goal alignment.</p><WhatsAppCta className="text-link">Ask about a portfolio</WhatsAppCta></article>
 <article><span className="eyebrow">03 / GENERAL QUESTION</span><h2>I have a question about CapitalSense, research or education.</h2><p>Reach out about the research framework, investor education content or technology work.</p><WhatsAppCta className="text-link">Message CapitalSense</WhatsAppCta></article>
 </div>
 

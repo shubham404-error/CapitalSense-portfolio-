@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "capitalsense-gateway",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-11-07",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "capitalsense.trade",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "DEPLOYMENT_VERSION": "set-by-release-workflow",
+    "SUPABASE_URL": "https://qmjtmrvrkvmbyfpsapsp.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_u9qjDMOlZPO8cUsCMAd6fQ_GtPgdXIP",
+    "RESEND_SEGMENT_ID": "c1067240-2de7-4b33-9c01-f1199a5f30e6",
+    "NEWSLETTER_FROM": "CapitalSense Brief <brief@capitalsense.trade>"
+  },
+  "services": [
+    { "binding": "LANDING", "service": "capitalsense-landing" },
+    { "binding": "STRIDE", "service": "capitalsense-stride" },
+    { "binding": "PAISAAN", "service": "capitalsense-paisaan" },
+    { "binding": "BHAVCHECK", "service": "capitalsense-bhavcheck" }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

@@ -8,6 +8,12 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://shubham404-error.github.io/CapitalSense-portfolio-/sitemap.xml',
+    sitemap: [
+      'https://capitalsense.trade/sitemap.xml',
+      'https://capitalsense.trade/stride/sitemap.xml',
+      'https://capitalsense.trade/paisaan/sitemap.xml',
+      'https://capitalsense.trade/bhavcheck/sitemap.xml',
+    ],
+    host: 'https://capitalsense.trade',
   };
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="96" viewBox="0 0 460 96" role="img" aria-labelledby="title desc">
+  <title id="title">BhavCheck by CapitalSense</title>
+  <desc id="desc">A market evidence mark with ascending bars and a check, followed by the BhavCheck wordmark.</desc>
+  <style>.ink{fill:#08162f}.muted{fill:#686e79}@media (prefers-color-scheme:dark){.ink{fill:#f7f8fb}.muted{fill:#aeb5c1}}</style>
+  <rect x="4" y="8" width="80" height="80" rx="24" fill="#08162f"/>
+  <path d="M22 64V54M34 64V43M46 64V32" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+  <path d="m47 53 8 8 15-20" fill="none" stroke="#8195ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="25" r="6" fill="#57d6aa"/>
+  <text x="104" y="56" class="ink" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="47" font-weight="760" letter-spacing="-2.4">Bhav</text>
+  <text x="208" y="56" fill="#3457f1" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="47" font-weight="760" letter-spacing="-2.4">Check</text>
+  <text x="106" y="78" class="muted" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="650" letter-spacing="2.2">BY CAPITALSENSE</text>
+</svg>

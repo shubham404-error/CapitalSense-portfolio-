@@ -7,7 +7,7 @@ export function ReviewIllustration({index}:{index:number}) {
 }
 
 const narratives={
- research:{index:1,title:'Different fund names. Shared holdings?',body:'Overlapping circles show how separate funds can depend on the same companies. Looking inside the holdings helps reveal concentration.',note:'Conceptual illustration — not an analysis of a specific portfolio.'},
+ research:{index:1,title:'Different fund names. Shared holdings?',body:'Overlapping circles show how separate funds can depend on the same companies. Looking inside the holdings helps reveal concentration.',note:'Conceptual illustration, not an analysis of a specific portfolio.'},
  goals:{index:4,title:'Put a date beside the dream.',body:'Define the goal, the time available and how flexible it is. Those checkpoints help frame a discussion about contributions, liquidity and risk.',note:'A planning illustration, not a projected investment return.'},
  contact:{index:0,title:'A useful first message starts small.',body:'Share your goal, an approximate timeframe and your main question. We can explain the scope and next steps before you share documents.',note:'Keep account numbers, identity documents and passwords out of your first message.'},
 };

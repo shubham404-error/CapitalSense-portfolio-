@@ -1,4 +1,4 @@
-# Aadi’s Money Diary — character and editorial bible
+# Aadi’s Money Diary: character and editorial bible
 
 ## Identity and recall
 Aadi is a fictional 24-year-old Indian UX designer living in Bengaluru in shared accommodation. He is an early-career learner, never an adviser or the founder. Series: **Aadi’s Money Diary**. Repeated sign-off: **One better money move.** Pair the series name with CapitalSense in introductions and social covers. No claim of trademark clearance is made.

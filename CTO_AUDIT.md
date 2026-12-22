@@ -1,4 +1,4 @@
-# CapitalSense website — CTO audit
+# CapitalSense website: CTO audit
 
 ## Executive assessment
 

@@ -5,13 +5,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
-import { WhatsAppCta } from './whatsapp-cta';
+import { AccountControl } from './account-control';
 
 const links = [
-  ['/services', 'How we help'],
-  ['/research', 'Our approach'],
-  ['/insights', 'Insights'],
   ['/products', 'Products'],
+  ['/insights', 'Learn'],
+  ['/research', 'Our approach'],
+  ['/services', 'Investor services'],
   ['/about', 'About'],
 ];
 
@@ -49,7 +49,8 @@ export function SiteHeader() {
         </nav>
         <div className="nav-actions">
           <ThemeToggle />
-          <WhatsAppCta className="nav-cta">WhatsApp us</WhatsAppCta>
+          <AccountControl />
+          <Link className="nav-cta" href="/products">Explore products</Link>
           <button
             className="mobile-menu icon-button"
             onClick={() => setOpen((value) => !value)}
@@ -66,7 +67,7 @@ export function SiteHeader() {
           {links.map(([href, label]) => (
             <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</Link>
           ))}
-          <WhatsAppCta className="mobile-whatsapp">Chat on WhatsApp</WhatsAppCta>
+          <Link className="mobile-whatsapp" href="/products">Explore products</Link>
         </nav>
       )}
     </header>

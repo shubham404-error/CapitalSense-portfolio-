@@ -1,60 +1,89 @@
-import {InvestorJourney, ReviewIllustration} from '@/components/service-illustrations';
 import Link from 'next/link';
-export const metadata={title:'About CapitalSense',description:'Why CapitalSense exists, how it works and the principles behind its investor-first approach.'};
-const principles=[
-['01','Process before prediction','Markets are uncertain. A repeatable process matters more than pretending to know every next move.'],
-['02','Clarity over complexity','Financial information is useful only when the investor can understand the decision and its trade-offs.'],
-['03','Evidence over excitement','Recent returns, headlines and stories should not replace portfolio context and documented reasoning.'],
-['04','Education before action','A better-informed investor can ask better questions and make more deliberate decisions.'],
+import { InvestorJourney, ReviewIllustration } from '@/components/service-illustrations';
+
+export const metadata = {
+  title: 'About CapitalSense',
+  description: 'Why CapitalSense exists, how its connected products work and the verified scope behind its investor-first approach.',
+};
+
+const principles = [
+  ['01', 'Process before prediction', 'Markets are uncertain. A repeatable process matters more than pretending to know every next move.'],
+  ['02', 'Clarity over complexity', 'Financial information becomes useful when you can understand the decision, the assumptions and the trade-offs.'],
+  ['03', 'Evidence over excitement', 'Recent returns, headlines and stories should not replace portfolio context and documented reasoning.'],
+  ['04', 'Agency before dependence', 'The purpose of a tool is to strengthen your judgement, not make you dependent on another score or opinion.'],
 ];
-export default function About(){return <main className="inner-page page-about"><div className="container">
-<span className="eyebrow">ABOUT CAPITALSENSE</span>
-<h1 data-reveal="up">Built for investors who want{' '}<br/><em>to understand before they act.</em></h1>
-<p className="page-lead" data-reveal="up">CapitalSense brings mutual fund distribution and investor education together with a research-led approach to understanding portfolios.</p>
-<InvestorJourney/>
 
-<div className="inner-block" data-reveal="up"><h2>Why CapitalSense exists</h2><p>A fund ranking tells you what performed well. It does not tell you whether the fund fits your goal, time horizon or existing portfolio.</p><p>CapitalSense begins with those missing questions, then explains the available choices and their trade-offs.</p></div>
+const ecosystemRoles = [
+  ['Paisaan', 'Plan your financial life', 'Turn goals, savings, portfolios and important money questions into a plan whose assumptions you can inspect.'],
+  ['Stride', 'Build your investing practice', 'Learn, reflect and build consistency through an experience designed around behaviour rather than performance theatre.'],
+  ['BhavCheck', 'Research with context', 'Explore markets and companies with structured evidence, visible sources and clear data freshness.'],
+  ['Human support', 'Talk when a tool is not enough', 'Discuss mutual-fund questions and portfolio understanding within a clearly disclosed service and regulatory scope.'],
+];
 
-<section className="inner-block about-principles" aria-labelledby="principles-heading"><h2 id="principles-heading">How we think</h2><div className="about-principles-layout"><figure className="about-principles-visual"><ReviewIllustration index={3}/><figcaption><span className="eyebrow">LOOK BENEATH THE HEADLINE</span><h3>A clearer view,{' '}<br/>one layer at a time.</h3><p>Bring goals, holdings, risks and costs into the same picture before deciding.</p></figcaption></figure><div className="inner-cards about-principles-list">{principles.map(([n,t,d])=><article key={n}><span className="eyebrow">{n} / PRINCIPLE</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+export default function About() {
+  return <main className="inner-page page-about"><div className="container">
+    <span className="eyebrow">ABOUT CAPITALSENSE</span>
+    <h1 data-reveal="up">Financial clarity should make you<br /><em>more capable, not more dependent.</em></h1>
+    <p className="page-lead" data-reveal="up">CapitalSense is an independent, founder-led ecosystem built in India to connect financial planning, investing behaviour, market research, education and human support while keeping the final judgement with you.</p>
 
-<div className="inner-block" data-reveal="up"><h2>What we do</h2><p><strong>Investor conversations:</strong> goals, time horizon, liquidity, existing holdings and the role mutual funds may play.</p><p><strong>Research:</strong> structured market and portfolio analysis used to add context and discipline to the decision process.</p><p><strong>Education:</strong> practical explanations of mutual funds, risk, costs, portfolio construction and investor behaviour.</p><p><strong>Technology:</strong> tools that organise information and make research workflows easier to explore.</p></div>
+    <InvestorJourney />
 
-<section className="inner-block about-founder" aria-labelledby="founder-heading">
-<span className="eyebrow">THE PERSON BEHIND THE PROCESS</span>
-<h2 id="founder-heading">Who is behind CapitalSense</h2>
-<div className="founder-introduction">
-<p>CapitalSense is an independent, founder-led market intelligence and equity research initiative founded by <strong>Shubham T</strong>.</p>
-<p>The platform is built around a simple philosophy: investment decisions should be informed by structured research, transparent methodologies and evidence rather than market noise, speculation or unsupported recommendations.</p>
-<p>Its research framework brings together market regime analysis, relative strength, technical trend classification, fundamental screening and systematic stock evaluation. The objective is to make disciplined market research more accessible, consistent and actionable.</p>
-</div>
-<div className="founder-details">
-<section className="founder-profile" aria-labelledby="founder-profile-heading">
-<h3 id="founder-profile-heading">Founder</h3>
-<p className="founder-name"><strong>Shubham T.</strong><span>Founder, CapitalSense</span></p>
-<p>Shubham has an academic background in Computer Science and Engineering, with a specialisation in Artificial Intelligence and Machine Learning. His professional interests span financial markets, equity research, quantitative analysis and data-driven investment frameworks.</p>
-<p>He holds NISM certifications in Equity Derivatives and Research Analysis. His approach to CapitalSense combines analytical thinking, structured financial research and technology-driven market intelligence.</p>
-<a className="text-link" href="https://www.linkedin.com/company/capitalsense/" target="_blank" rel="noopener noreferrer" aria-label="CapitalSense on LinkedIn (opens in a new tab)">CapitalSense on LinkedIn <span aria-hidden="true">↗</span></a>
-</section>
-<section className="founder-philosophy" aria-labelledby="founder-philosophy-heading">
-<h3 id="founder-philosophy-heading">Research philosophy</h3>
-<p>CapitalSense is developed with three guiding principles:</p>
-<ul>
-<li><strong>Methodology over opinion:</strong> Research frameworks should be systematic, explainable and consistently applied.</li>
-<li><strong>Evidence over speculation:</strong> Market assessments should be supported by observable data and clearly defined criteria.</li>
-<li><strong>Transparency over promises:</strong> Research assumptions, limitations, data sources and potential risks should be communicated clearly.</li>
-</ul>
-</section>
-</div>
-<section className="founder-disclosures" aria-labelledby="founder-disclosures-heading">
-<h3 id="founder-disclosures-heading">Regulatory and professional disclosures</h3>
-<p>CapitalSense’s research and technology capabilities should be distinguished from regulated financial services and product distribution activities.</p>
-<p>Where applicable, the relevant SEBI registration details, AMFI ARN or EUIN particulars, distributor affiliations, empanelments and other regulatory credentials will be disclosed with their verified status and scope.</p>
-<p>No registration, authorisation, empanelment or distribution affiliation should be implied unless it has been formally obtained and independently verified.</p>
-<p><strong>CapitalSense does not represent that its research credentials alone constitute regulatory authorisation to provide investment advice, portfolio management or financial product distribution services.</strong></p>
-</section>
-</section>
+    <section className="inner-block about-origin" data-reveal="up">
+      <span className="eyebrow">WHY WE EXIST</span>
+      <h2>The problem is not a shortage of information.</h2>
+      <p>Money decisions now arrive through fragments. A trending stock, a returns table, a notification and a confident opinion can all compete for attention before the underlying question is clear.</p>
+      <p>CapitalSense creates a pause between that pressure and the decision. It helps you connect the goal, timeframe, holdings, behaviour and market evidence, then makes the assumptions and likely biases easier to inspect.</p>
+      <p>The outcome is not a command. It is a decision process you can understand, challenge and revisit as your life changes.</p>
+    </section>
 
-<div className="inner-block" data-reveal="up"><h2>What guides our work</h2><p>We explain risks, costs and uncertainty as clearly as potential opportunities. No return is guaranteed, and a conversation need not lead to a transaction.</p><Link className="text-link" href="/disclosures">Read our disclosures ↗</Link></div>
+    <section className="inner-block about-ecosystem" aria-labelledby="about-ecosystem-heading">
+      <span className="eyebrow">ONE IDEA / DIFFERENT STARTING POINTS</span>
+      <h2 id="about-ecosystem-heading">How the ecosystem fits together</h2>
+      <p>No single dashboard can solve every financial question. Each CapitalSense product focuses on one part of the same financial life and shares one clarity-first standard.</p>
+      <div className="about-role-grid">
+        {ecosystemRoles.map(([name, title, description]) => <article key={name}><span>{name}</span><h3>{title}</h3><p>{description}</p></article>)}
+      </div>
+      <Link className="text-link" href="/products">Explore all CapitalSense products <span aria-hidden="true">↗</span></Link>
+    </section>
 
-<div className="inner-block" data-reveal="up"><h2>See how the approach works</h2><div className="hero-actions"><Link className="button primary" href="/services">How we help investors ↗</Link><Link className="text-link" href="/research">Our research approach ↗</Link></div></div>
-</div></main>}
+    <section className="inner-block about-principles" aria-labelledby="principles-heading">
+      <h2 id="principles-heading">How we think</h2>
+      <div className="about-principles-layout">
+        <figure className="about-principles-visual"><ReviewIllustration index={3} /><figcaption><span className="eyebrow">LOOK BENEATH THE HEADLINE</span><h3>A clearer view,<br />one layer at a time.</h3><p>Bring goals, holdings, risks and costs into the same picture before deciding.</p></figcaption></figure>
+        <div className="inner-cards about-principles-list">{principles.map(([number, title, description]) => <article key={number}><span className="eyebrow">{number} / PRINCIPLE</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section className="inner-block about-founder" aria-labelledby="founder-heading">
+      <span className="eyebrow">THE PERSON BEHIND THE PROCESS</span>
+      <h2 id="founder-heading">Founder-led, with the scope made visible</h2>
+      <div className="founder-introduction">
+        <p>CapitalSense was founded by <strong>Shubham Haresh Tejani</strong>, whose work brings together computer science, artificial intelligence, financial markets and structured investment research.</p>
+        <p>The ecosystem is built around a simple belief: technology should help people inspect a financial decision more carefully. It should not manufacture certainty, urgency or dependence.</p>
+      </div>
+      <div className="founder-details">
+        <section className="founder-profile" aria-labelledby="founder-profile-heading">
+          <h3 id="founder-profile-heading">Founder and builder</h3>
+          <p className="founder-name"><strong>Shubham Haresh Tejani</strong><span>Founder, CapitalSense</span></p>
+          <p>Shubham has an academic background in Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning. His interests span financial markets, equity research, quantitative analysis and explainable data-driven systems.</p>
+          <p>He holds NISM certifications in Equity Derivatives and Research Analysis. These qualifications inform the research discipline behind CapitalSense, but do not by themselves constitute regulatory authorisation for investment advice.</p>
+          <a className="text-link" href="https://www.linkedin.com/company/capitalsense/" target="_blank" rel="noopener noreferrer">CapitalSense on LinkedIn <span aria-hidden="true">↗</span></a>
+        </section>
+        <section className="founder-philosophy" aria-labelledby="founder-philosophy-heading">
+          <h3 id="founder-philosophy-heading">What you should expect from us</h3>
+          <ul>
+            <li><strong>Methods you can inspect:</strong> frameworks should be systematic, explainable and consistently applied.</li>
+            <li><strong>Evidence you can trace:</strong> market observations should carry sources, dates and visible limitations.</li>
+            <li><strong>Boundaries you can understand:</strong> education, research tools and regulated distribution activity should never be blurred together.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section className="inner-block" data-reveal="up">
+      <h2>What guides our work</h2>
+      <p>We explain risks, costs and uncertainty as clearly as possible. No return is guaranteed, a tool is not a recommendation, and a conversation need not lead to a transaction.</p>
+      <div className="hero-actions"><Link className="button primary" href="/products">Explore the ecosystem <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/disclosures">Read our disclosures <span aria-hidden="true">↗</span></Link></div>
+    </section>
+  </div></main>;
+}
