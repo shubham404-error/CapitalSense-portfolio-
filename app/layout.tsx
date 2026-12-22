@@ -5,6 +5,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import './globals.css';
 import './research-simulator.css';
 import EcosystemFooter from '../components/ecosystem-footer';
+import ProductRibbon from '../components/product-ribbon';
 import './dark.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://capitalsense.trade/'),
@@ -44,4 +45,4 @@ const applicationSchema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
 };
 
-export default function Layout({children}:{children:React.ReactNode}) {return <html lang="en-IN" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"try{var t=localStorage.getItem('stride-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}"}} /></head><body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(applicationSchema)}} />{children}<EcosystemFooter /></body></html>}
+export default function Layout({children}:{children:React.ReactNode}) {return <html lang="en-IN" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"try{var t=localStorage.getItem('stride-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}"}} /></head><body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(applicationSchema)}} /><ProductRibbon />{children}<EcosystemFooter /></body></html>}
