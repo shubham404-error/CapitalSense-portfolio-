@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: 'CapitalSense | Plan, practise and research with clarity',
     template: '%s | CapitalSense'
   },
-  description: 'A connected financial clarity ecosystem for Indian investors. Plan with Paisaan, build better investing habits with Stride and research markets with BhavCheck.',
+  description: 'A connected financial clarity ecosystem for Indian investors. Build better investing habits with Stride and research markets with BhavCheck.',
   applicationName: 'CapitalSense',
   authors: [{ name: 'CapitalSense', url: 'https://capitalsense.trade/' }],
   creator: 'CapitalSense',

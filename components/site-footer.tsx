@@ -40,7 +40,6 @@ export function SiteFooter() {
         <div className="footer-col">
           <strong>Ecosystem</strong>
           <Link href="/stride/">Stride</Link>
-          <Link href="/paisaan/">Paisaan</Link>
           <Link href="/bhavcheck/">BhavCheck</Link>
         </div>
         <div className="footer-col">

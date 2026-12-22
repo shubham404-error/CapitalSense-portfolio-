@@ -7,41 +7,18 @@ import {
   ChartNoAxesCombined,
   CheckCircle2,
   Footprints,
-  Layers3,
   Search,
   ShieldCheck,
-  Target,
-  WalletCards,
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'CapitalSense Products | Plan, Practise and Research',
-  description: 'Explore Paisaan, Stride and BhavCheck, three connected CapitalSense products for financial planning, investing practice and market research.',
+  title: 'CapitalSense Products | Investing Habits and Market Research',
+  description: 'Build investing habits with Stride and research markets with BhavCheck.',
 };
 
 const products = [
   {
     number: '01',
-    name: 'Paisaan',
-    tone: 'paisaan',
-    eyebrow: 'PLAN YOUR FINANCIAL LIFE',
-    headline: 'Turn money questions into a plan you can inspect.',
-    description: 'Work through goals, savings, portfolios and higher-stakes choices in plain language, with the assumptions kept visible.',
-    useWhen: 'You have a financial goal, a portfolio question or a decision that needs structure before action.',
-    firstStep: 'Start with a goal, portfolio or decision.',
-    role: 'Paisaan connects the numbers to the life decision behind them.',
-    href: '/paisaan/',
-    action: 'Plan with Paisaan',
-    logo: '/brand/paisaan-logo.svg',
-    icon: Target,
-    features: [
-      { icon: Target, title: 'Plan a goal', copy: 'Turn an amount and timeframe into a savings path you can examine.' },
-      { icon: WalletCards, title: 'Understand what you own', copy: 'Review holdings, concentration and gaps without hiding the assumptions.' },
-      { icon: Layers3, title: 'Frame a decision', copy: 'Compare important choices through consistent criteria and plain-language context.' },
-    ],
-  },
-  {
-    number: '02',
     name: 'Stride',
     tone: 'stride',
     eyebrow: 'BUILD YOUR INVESTING PRACTICE',
@@ -61,7 +38,7 @@ const products = [
     ],
   },
   {
-    number: '03',
+    number: '02',
     name: 'BhavCheck',
     tone: 'bhavcheck',
     eyebrow: 'RESEARCH MARKETS WITH CONTEXT',
@@ -88,8 +65,8 @@ export default function Products() {
       <div className="container">
         <header className="products-revamp-hero">
           <span className="eyebrow">THE CAPITALSENSE ECOSYSTEM</span>
-          <h1>One financial life.<br /><em>Three connected ways to move forward.</em></h1>
-          <p className="page-lead">Plan your financial life, build a better investing practice and research markets with context. Start with the question that matters today, then move between products as that question changes.</p>
+          <h1>One financial life.<br /><em>Two ways to explore it.</em></h1>
+          <p className="page-lead">Build a better investing practice and research markets with context. Start with the question that matters today, then move between products as that question changes.</p>
           <nav className="products-revamp-jumps" aria-label="Choose a CapitalSense product">
             {products.map(({ name, eyebrow, icon: Icon }) => (
               <a href={`#${name.toLowerCase()}`} key={name}>
@@ -103,17 +80,17 @@ export default function Products() {
 
         <section className="products-system-map" aria-labelledby="system-map-title">
           <div>
-            <span className="eyebrow">ONE SYSTEM, NOT THREE SILOS</span>
+            <span className="eyebrow">TWO COMPLEMENTARY TOOLS</span>
             <h2 id="system-map-title">Your context stays central.</h2>
           </div>
-          <p>Paisaan helps frame the financial decision. Stride helps you build the habits and understanding to keep going. BhavCheck helps investigate the market evidence. None of them asks you to hand over your judgement.</p>
+          <p>Use Stride to build a routine you can stick with. When a market move catches your eye, open BhavCheck to examine the evidence.</p>
         </section>
 
         <div className="products-revamp-list">
           {products.map(({ number, name, tone, eyebrow, headline, description, useWhen, firstStep, role, href, action, logo, icon: Icon, features }) => (
             <section id={name.toLowerCase()} className={`product-detail ${tone}`} aria-labelledby={`${tone}-title`} key={name}>
               <div className="product-detail-topline">
-                <span>{number} / 03</span>
+                <span>{number} / 02</span>
                 <span><Icon size={18} aria-hidden="true" /> {eyebrow}</span>
               </div>
 

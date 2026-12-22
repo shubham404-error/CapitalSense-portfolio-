@@ -1,7 +1,6 @@
 const products = [
   { label: 'CapitalSense', href: '/', active: true },
   { label: 'Stride', href: '/stride/' },
-  { label: 'Paisaan', href: '/paisaan/' },
   { label: 'BhavCheck', href: '/bhavcheck/' },
 ];
 

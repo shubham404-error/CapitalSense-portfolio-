@@ -34,17 +34,6 @@ const routes = [
 
 const productRoutes = [
   '/stride/',
-  '/paisaan/',
-  '/paisaan/goals/',
-  '/paisaan/my-money/',
-  '/paisaan/review/',
-  '/paisaan/learn/',
-  '/paisaan/portfolio/',
-  '/paisaan/ipos/',
-  '/paisaan/smallcases/',
-  '/paisaan/tools/',
-  '/paisaan/guide/',
-  '/paisaan/risk/',
   '/bhavcheck',
   '/bhavcheck/screener',
   '/bhavcheck/analyse',
@@ -63,8 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const products = productRoutes.map((route) => ({
     url: base + route,
-    changeFrequency: route === '/stride/' || route === '/paisaan/' || route === '/bhavcheck' ? 'daily' as const : 'weekly' as const,
-    priority: route === '/stride/' || route === '/paisaan/' || route === '/bhavcheck' ? 0.9 : 0.7,
+    changeFrequency: route === '/stride/' || route === '/bhavcheck' ? 'daily' as const : 'weekly' as const,
+    priority: route === '/stride/' || route === '/bhavcheck' ? 0.9 : 0.7,
   }));
   return [...mainRoutes, ...products];
 }

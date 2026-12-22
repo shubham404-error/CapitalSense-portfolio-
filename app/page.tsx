@@ -66,19 +66,6 @@ const method = [
 const products = [
   {
     number: '01',
-    name: 'Paisaan',
-    eyebrow: 'PLAN YOUR FINANCIAL LIFE',
-    title: 'Turn money questions into a plan you can inspect.',
-    description: 'Work through goals, savings, portfolios and higher-stakes choices in plain language, with the assumptions kept visible.',
-    outcome: 'Start with a goal, portfolio or decision.',
-    href: '/paisaan/',
-    action: 'Plan with Paisaan',
-    icon: Target,
-    tone: 'paisaan',
-    logo: '/brand/paisaan-logo.svg',
-  },
-  {
-    number: '02',
     name: 'Stride',
     eyebrow: 'BUILD YOUR INVESTING PRACTICE',
     title: 'Make learning and consistency easier to keep.',
@@ -91,7 +78,7 @@ const products = [
     logo: '/brand/stride-logo.svg',
   },
   {
-    number: '03',
+    number: '02',
     name: 'BhavCheck',
     eyebrow: 'RESEARCH MARKETS WITH CONTEXT',
     title: 'Look beyond the price and investigate the evidence.',
@@ -134,7 +121,7 @@ export default function Home() {
       <div className="container hero-content">
         <span className="kicker hero-kicker">● &nbsp; CAPITALSENSE / FINANCIAL CLARITY ECOSYSTEM</span>
         <h1>Money decisions<br /><em>are connected.</em><br />Your tools should<br /><em>be too.</em></h1>
-        <p className="hero-copy">Plan your financial life, build better investing habits and research markets with context inside one ecosystem designed to help you understand before you act.</p>
+        <p className="hero-copy">Build better investing habits and research markets with context inside one ecosystem designed to help you understand before you act.</p>
         <div className="hero-actions">
           <Link className="button primary hero-primary" href="#ecosystem">Explore the ecosystem <ArrowRight size={16} /></Link>
           <Link className="button quiet" href="#start-here">Choose where to begin <ArrowRight size={16} /></Link>
@@ -197,7 +184,7 @@ export default function Home() {
 
     <section className="section ecosystem-products" id="ecosystem">
       <div className="container">
-        <div className="ecosystem-heading" data-reveal="up"><SectionHeading eyebrow="ONE ECOSYSTEM / THREE STARTING POINTS" title="Start with the question that matters today." description="Each product focuses on a different part of the same financial life. Use one or move between them as your question changes." /><Link className="text-link" href="/products">See the complete product overview <ArrowUpRight size={15} /></Link></div>
+        <div className="ecosystem-heading" data-reveal="up"><SectionHeading eyebrow="ONE ECOSYSTEM / TWO STARTING POINTS" title="Start with the question that matters today." description="Each product focuses on a different part of the same financial life. Use one or move between them as your question changes." /><Link className="text-link" href="/products">See the complete product overview <ArrowUpRight size={15} /></Link></div>
         <div className="ecosystem-product-grid">
           {products.map(({ number, name, eyebrow, title, description, outcome, href, action, icon: Icon, tone, logo }, index) => <article className={`ecosystem-product-card ${tone}`} key={name} data-reveal="up" style={{ '--reveal-delay': `${index * 110}ms` } as React.CSSProperties}>
             <div className="product-card-head"><span>{number}</span><Icon size={26} /></div>
@@ -255,7 +242,6 @@ export default function Home() {
       <div className="container" data-reveal="up">
         <span className="eyebrow">START WITH YOUR QUESTION</span><h2>You do not need to know<br />which product you need.</h2><p>Choose what you want to understand. Your starting point can change as your financial life changes.</p>
         <div className="start-chooser">
-          <Link href="/paisaan/"><Target size={20} /><span><small>I want to understand</small><strong>my money and goals</strong></span><ArrowUpRight size={17} /></Link>
           <Link href="/stride/"><Footprints size={20} /><span><small>I want to improve</small><strong>my investing habits</strong></span><ArrowUpRight size={17} /></Link>
           <Link href="/bhavcheck/"><ChartNoAxesCombined size={20} /><span><small>I want to research</small><strong>markets and companies</strong></span><ArrowUpRight size={17} /></Link>
           <Link href="/services"><ShieldCheck size={20} /><span><small>I want human support with</small><strong>my mutual-fund questions</strong></span><ArrowUpRight size={17} /></Link>

@@ -14,7 +14,6 @@ const principles = [
 ];
 
 const ecosystemRoles = [
-  ['Paisaan', 'Plan your financial life', 'Turn goals, savings, portfolios and important money questions into a plan whose assumptions you can inspect.'],
   ['Stride', 'Build your investing practice', 'Learn, reflect and build consistency through an experience designed around behaviour rather than performance theatre.'],
   ['BhavCheck', 'Research with context', 'Explore markets and companies with structured evidence, visible sources and clear data freshness.'],
   ['Human support', 'Talk when a tool is not enough', 'Discuss mutual-fund questions and portfolio understanding within a clearly disclosed service and regulatory scope.'],

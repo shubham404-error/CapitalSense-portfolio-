@@ -100,7 +100,11 @@ export default {
         const service = env[product.binding];
         if (!service) return secure(unavailable(product.binding.toLowerCase()));
         try {
-          return secure(await service.fetch(requestForService(request)));
+          const response = secure(await service.fetch(requestForService(request)));
+          if (product.binding === "PAISAAN") {
+            response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+          }
+          return response;
         } catch {
           return secure(unavailable(product.binding.toLowerCase()));
         }

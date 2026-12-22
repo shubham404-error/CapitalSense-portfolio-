@@ -101,3 +101,14 @@ test("keeps newsletter APIs at the gateway and fails closed before configuration
   assert.equal(response.status, 503);
   assert.equal((await response.json()).error, "Newsletter storage is not configured yet.");
 });
+
+test("direct client links still resolve and carry a noindex header", async () => {
+  for (const path of ["/paisaan/", "/paisaan/goals/"]) {
+    const response = await gateway.fetch(new Request("https://capitalsense.trade" + path), env);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).name, "paisaan");
+    assert.match(response.headers.get("X-Robots-Tag"), /noindex/);
+  }
+  const home = await gateway.fetch(new Request("https://capitalsense.trade/"), env);
+  assert.equal(home.headers.get("X-Robots-Tag"), null);
+});
