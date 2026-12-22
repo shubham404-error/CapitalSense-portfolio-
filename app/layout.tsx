@@ -82,10 +82,11 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <ThemeProvider>
           <AccountProvider>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <MotionSystem/>
           <ProductRibbon />
           <SiteHeader />
-          {children}
+          <div id="main-content" tabIndex={-1}>{children}</div>
           <SiteFooter />
           </AccountProvider>
         </ThemeProvider>
