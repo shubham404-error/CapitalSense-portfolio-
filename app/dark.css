@@ -1,0 +1,50 @@
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f1f2ed;
+  --muted: #b7beb5;
+  --line: #39443e;
+  --bg: #101713;
+  --orange: #ff9b70;
+}
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .workspace > header,
+html[data-theme="dark"] .mobile-nav { background: #19231d; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .workspace > header { background: rgba(25,35,29,.96); }
+html[data-theme="dark"] .nav { color: #c1c9bf; }
+html[data-theme="dark"] .nav:hover,
+html[data-theme="dark"] .nav.active { background: #293c30; color: #ffad83; }
+html[data-theme="dark"] .breadcrumb,
+html[data-theme="dark"] .demo-label { color: #b9c3b8; }
+html[data-theme="dark"] .header-actions .stride-account-trigger,
+html[data-theme="dark"] .header-actions .tour-launcher,
+html[data-theme="dark"] .stride-theme-control { background: #253229; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .stride-theme-control { width: 40px; height: 40px; border-radius: 50%; }
+html[data-theme="dark"] .ecosystem-footer { background: #18251e; color: #edf3eb; border-color: var(--line); }
+html[data-theme="dark"] .ecosystem-footer-intro p,
+html[data-theme="dark"] .ecosystem-footer-intro small,
+html[data-theme="dark"] .ecosystem-sitemap a,
+html[data-theme="dark"] .ecosystem-footer-bottom { color: #c0cec1; }
+html[data-theme="dark"] .ecosystem-footer-bottom { border-color: var(--line); }
+html[data-theme="dark"] :is(input,textarea,select) { background: #202d24; color: var(--ink); border-color: #536256; }
+html[data-theme="dark"] :is(input,textarea)::placeholder { color: #a9b4aa; }
+html[data-theme="dark"] :is(.panel,.modal,.tour-card,.notification-panel,.profile-panel,.fund-card,.research-entry-card,.manual-holdings,.expense-tracker,.assetplus-preparation,.social-composer,.social-hub,.guide-card) { background: #202d24; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] :is(.syncPrompt,.status,.actionBox,.foundation,.next-move,.sip-headsup,.guide-fallback-notice) { background: #29382c; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] :is(.text-button,.icon-btn) { color: var(--ink); }
+html[data-theme="dark"] p { color: #c1c8be; }
+html[data-theme="dark"] .ecosystem-footer-intro p { color: #edf3eb; }
+html[data-theme="dark"] .capitalsense-wordmark { color: #e4f0e5; }
+html[data-theme="dark"] .stride-wordmark { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="dark"] .workspace button[class*="__primary"] { background: #d87343 !important; color: #111713 !important; }
+@media(max-width:1000px) {
+  .workspace > header .header-actions > .avatar.dark { display: none; }
+}
+html:not([data-theme="dark"]) .mobile-nav button span { color: #5f625a; }
+html:not([data-theme="dark"]) .mobile-nav button.orange span,
+html:not([data-theme="dark"]) .mobile-nav button.nav-camera span { color: #a73512; }
+html:not([data-theme="dark"]) .ecosystem-footer-intro small { color: #606963; }
+html:not([data-theme="dark"]) .ecosystem-footer-bottom { color: #5d665f; }
+html:not([data-theme="dark"]) .sidebar .nav.active { color: #a73512; }
+html[data-theme="dark"] .mobile-nav button span { color: #c5d0c3; }
+html[data-theme="dark"] .mobile-nav button.orange span,
+html[data-theme="dark"] .mobile-nav button.nav-camera span { color: #ffad83; }

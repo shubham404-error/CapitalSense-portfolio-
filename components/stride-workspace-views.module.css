@@ -3,3 +3,15 @@
 @media(max-width:560px){.pageHead h1{font-size:2.45rem}.formGrid,.metrics,.coverage>div{grid-template-columns:1fr}.segment{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.segment button{padding:10px 8px}.priority{min-height:270px}.priority h2{font-size:2.1rem}.reportHero,.dataPanel,.timelineHead{align-items:flex-start;flex-direction:column;gap:18px}.timeline{padding:22px}.timeline article{grid-template-columns:10px 1fr}.timeline article time{grid-column:2}.syncPrompt{align-items:flex-start;flex-wrap:wrap}.goalRail{grid-template-columns:1fr 1fr}.foundationHead small{display:block;max-width:230px}.habitList article{flex-direction:column;align-items:flex-start}.habitList article button{align-self:flex-start}}
 .pageHead{position:static;display:block;height:auto;padding:0;border:0;background:transparent}
 @media(max-width:850px){.page{padding-left:0;padding-right:0}}
+:global(html[data-theme="dark"]) .page{color:#f1f2ed}
+:global(html[data-theme="dark"]) :is(.pulse,.editor,.plan,.habitList,.levers,.reportHero,.coverage,.dataPanel,.timeline,.learnGrid article,.learnGrid button,.smallCard){background:#202d24;color:#f1f2ed;border-color:#39443e}
+:global(html[data-theme="dark"]) .priority{background:linear-gradient(145deg,#304331,#273128);color:#f1f2ed;border-color:#425243}
+:global(html[data-theme="dark"]) :is(.pageHead p,.priority p,.pulse p,.featureLearn p,.learnGrid p,.dataPanel p,.timeline p,.smallCard small,.goalRail small,.habitList small,.coverage small){color:#c5cec3}
+:global(html[data-theme="dark"]) :is(.foundation,.segment,.syncPrompt,.status,.actionBox,.coverage article,.levers article){background:#29382c;color:#f1f2ed;border-color:#465448}
+:global(html[data-theme="dark"]) :is(.segment .active,.secondary,.syncPrompt button){background:#3b4c3d;color:#f1f2ed}
+:global(html[data-theme="dark"]) :is(.primary,.goalRail .newGoal){background:#d87343;color:#111713}
+:global(html[data-theme="dark"]) :is(.kicker,.link,.empty svg){color:#ffad83}
+:global(html[data-theme="dark"]) :is(.goalRail .selectedGoal,.habitList article button){background:#3b4c3d;color:#f1f2ed}
+:global(html[data-theme="dark"]) :is(.formGrid input,.formGrid select,.editor input,.editor select,.moneyInput){background:#1b271f;color:#f1f2ed;border-color:#536256}
+:global(html:not([data-theme="dark"])) :is(.kicker,.link){color:#a73512}
+:global(html:not([data-theme="dark"])) .smallCard small{color:#62655e}

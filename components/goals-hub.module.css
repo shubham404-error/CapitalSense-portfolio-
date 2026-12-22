@@ -25,4 +25,10 @@ button.pathCard:hover { border-color: #ef9a79; box-shadow: 0 12px 30px rgba(49,3
 .pathCard h3 { margin-top: 8px; font-size: 18px; line-height: 1.3; }
 .pathCard p { margin-top: 9px; color: #77766f; font-size: 12px; line-height: 1.6; }
 @media (max-width:900px) { .lead { grid-template-columns: 1fr; } .goalCard { min-height: 300px; } }
+:global(html[data-theme="dark"]) :is(.goalCard,.pathCard){background:#202d24;color:#f1f2ed;border-color:#39443e}
+:global(html[data-theme="dark"]) .goalCard{background:radial-gradient(circle at 88% 12%,rgba(255,155,112,.13),transparent 31%),#202d24}
+:global(html[data-theme="dark"]) :is(.goalCard p,.pathCard p,.pathCard small){color:#c5cec3}
+:global(html[data-theme="dark"]) .secondary{background:#344437;color:#f1f2ed;border-color:#526054}
+:global(html[data-theme="dark"]) .primary{background:#d87343;color:#111713;border-color:#d87343}
+:global(html[data-theme="dark"]) .pathCard span{background:#354538;color:#ffad83}
 @media (max-width:700px) { .shell { gap: 14px; } .goalCard,.foundationCard,.pathCard { border-radius: 18px; } .goalCard { min-height: 0; padding: 25px 21px; } .goalCard h2 { font-size: clamp(36px,12vw,49px); } .goalCard p { font-size: 13px; } .actions { align-items: stretch; flex-direction: column; } .primary,.secondary { width: 100%; } .foundationCard { padding: 23px 21px; } .path { grid-template-columns: 1fr; } .pathCard { min-height: 0; padding: 20px; } .pathCard small { margin-top: 16px; } }

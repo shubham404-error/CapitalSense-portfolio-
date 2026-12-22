@@ -95,6 +95,11 @@ body{overscroll-behavior-y:none}header{position:sticky;top:0;z-index:35;height:6
 @media(min-width:1201px){.ecosystem-footer{margin-left:236px}}
 @media(min-width:701px) and (max-width:1200px){.ecosystem-footer{margin-left:200px}}
 @media(max-width:700px){.ecosystem-footer{margin-left:0}}
+@media(min-width:701px) and (max-width:1000px){.ecosystem-footer{grid-template-columns:minmax(0,1fr)}.ecosystem-sitemap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{--muted:#65645e}
+.nav{color:#686a63}
+.breadcrumb,.demo-label{color:#64655e}
+.ecosystem-sitemap a{color:#606963}
 
 /* Mobile profile sizing: keep every card and action inside the viewport. */
 @media(max-width:700px){

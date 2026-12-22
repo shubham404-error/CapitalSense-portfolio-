@@ -1,5 +1,6 @@
 "use client";
 import StrideWordmark from "./stride-wordmark";
+import ThemeControl from "./theme-control";
 import Account from "./account";
 import CapitalSenseWordmark from "./capitalsense-wordmark";
 import OnboardingHelp from "./onboarding-help";
@@ -854,6 +855,7 @@ export default function Stride() {
           </a>
           <div className="breadcrumb">Your future starts with showing up.</div>
           <div className="header-actions">
+            <ThemeControl />
             <button
               className="text-button stride-account-trigger"
               data-tour="account"
