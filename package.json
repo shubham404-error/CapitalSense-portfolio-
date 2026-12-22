@@ -27,9 +27,11 @@
     "test:launch-journey": "node tests/launch-journey.cjs",
     "test:holdings-storage": "node tests/holdings-storage.cjs",
     "test:manual-holdings": "node tests/manual-holdings.cjs",
-    "test:expenses": "node tests/expense-tracker.cjs"
+    "test:expenses": "node tests/expense-tracker.cjs",
+    "test:shell": "node tests/stride-shell.cjs && node tests/stride-workspace.cjs && node tests/stride-db.cjs"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "@supabase/supabase-js": "^2.118.0",

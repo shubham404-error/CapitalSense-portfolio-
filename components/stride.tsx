@@ -1,6 +1,7 @@
 "use client";
 import StrideWordmark from "./stride-wordmark";
 import Account from "./account";
+import CapitalSenseWordmark from "./capitalsense-wordmark";
 import OnboardingHelp from "./onboarding-help";
 import { JourneyInvestments, JourneySpending } from "./journey-money";
 import { NextMove, HabitPassport, ReviewToolkit } from "./launch-journey";
@@ -10,10 +11,14 @@ import { investmentProvider } from "../lib/investment-provider";
 import ProfilePage from "./profile-page";
 import FundResearch from "./fund-research";
 import GuidePage from "./guide-page";
+import FormattedText from "./formatted-text";
 import ShareComposer from "./share-composer";
 import SocialHub from "./social-hub";
 import SocialNotifications from "./social-notifications";
 import MomentManager from "./moment-manager";
+import StrideGuidedTour from "./stride-guided-tour";
+import { GoalsWorkspace, JourneyTimeline, LearnHub, TodayView, YouReport } from "./stride-workspace-views";
+import { useStrideWorkspace } from "../lib/use-stride-workspace";
 import { compressedSharePhoto } from "../lib/share-post";
 import {
   addMomentComment,
@@ -68,15 +73,15 @@ import {
   LogOut,
 } from "lucide-react";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const isStaticDemo = process.env.NEXT_PUBLIC_STATIC_DEMO === "true";
 type Tab =
   | "Feed"
+  | "Goals"
   | "My journey"
   | "Discover"
   | "Circles"
   | "Account"
   | "Funds"
-  | "AI Guide"
+  | "Bucks"
   | "Invest";
 type JourneySection = "Overview" | "Spending" | "Investments" | "Progress";
 type Entry = {
@@ -319,8 +324,21 @@ export default function Stride() {
     [cloudSaved, setCloudSaved] = useState(false);
   const [profilePicture, setProfilePicture] = useState("");
   const [investFrom, setInvestFrom] = useState<Tab>("Funds");
+  const [learnDetail, setLearnDetail] = useState<"hub" | "funds">("hub");
+  const [youDetail, setYouDetail] = useState<"report" | "account">("report");
+  const workspaceTools = useStrideWorkspace(user);
   const [journeySection, setJourneySection] =
     useState<JourneySection>("Overview");
+  useEffect(() => {
+    const destinations: Record<string, Tab> = { "#goals": "Goals", "#research": "Funds", "#learn": "Funds", "#journey": "My journey", "#community": "Circles", "#account": "Account", "#you": "Account" };
+    const syncHash = () => {
+      const destination = destinations[window.location.hash];
+      if (destination) setTab(destination);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
   const [momentAudience, setMomentAudience] =
     useState<MomentAudience>("private");
   const [momentType, setMomentType] = useState<MomentType>("reflection");
@@ -328,7 +346,8 @@ export default function Stride() {
   const [socialLoading, setSocialLoading] = useState(false);
   const [socialSchemaReady, setSocialSchemaReady] = useState(true);
   useEffect(() => {
-    setProfilePicture("");
+    const metadataAvatar = user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture;
+    setProfilePicture(typeof metadataAvatar === "string" ? metadataAvatar : "");
     if (!user || !supabase) return;
     let active = true;
     supabase
@@ -337,10 +356,12 @@ export default function Stride() {
       .eq("user_id", user.id)
       .maybeSingle()
       .then(({ data }) => {
-        if (active && data?.avatar)
-          setProfilePicture(
-            data.photo || basePath + "/avatars/" + data.avatar + ".svg",
-          );
+        if (!active || !data) return;
+        if (typeof data.photo === "string" && data.photo) {
+          setProfilePicture(data.photo);
+        } else if (typeof data.avatar === "string" && data.avatar) {
+          setProfilePicture(basePath + "/avatars/" + data.avatar + ".svg");
+        }
       });
     return () => {
       active = false;
@@ -724,14 +745,14 @@ export default function Stride() {
     setRuleGuideAnswers(answers);
     if (!supabase) {
       setGuideError("AI_UNAVAILABLE");
-      setTab("AI Guide");
+      setTab("Bucks");
       return;
     }
     guideAbort.current?.abort();
     const controller = new AbortController();
     guideAbort.current = controller;
     setModal(null);
-    setTab("AI Guide");
+    setTab("Bucks");
     setBusy(true);
     setGuideError("");
     try {
@@ -756,25 +777,29 @@ export default function Stride() {
         <a className="brand" href={basePath + "/"}>
           <StrideWordmark />
         </a>
+        <a className="byline stride-parent-brand" href="https://capitalsense.trade/" aria-label="CapitalSense home"><CapitalSenseWordmark /></a>
         <nav>
           {(
             [
-              { label: "Home", destination: "Feed", icon: Home },
+              { label: "Today", destination: "Feed", icon: Home },
+              { label: "Goals", destination: "Goals", icon: Target },
               { label: "Journey", destination: "My journey", icon: Activity },
-              { label: "Research", destination: "Funds", icon: Layers },
-              { label: "Profile", destination: "Account", icon: UserRound },
+              { label: "Learn", destination: "Funds", icon: BookOpen },
+              { label: "Community", destination: "Circles", icon: Users },
+              { label: "You", destination: "Account", icon: UserRound },
             ] as const
           ).map(({ label, destination, icon: Icon }) => (
             <button
               key={label}
               className={tab === destination ? "nav active" : "nav"}
-              onClick={() => setTab(destination)}
+              data-tour={destination === "Goals" ? "goals" : destination === "My journey" ? "journey" : destination === "Funds" ? "research" : destination === "Account" ? "profile" : destination === "Circles" ? "community" : "home"}
+              onClick={() => { if(destination === "Funds") setLearnDetail("hub"); if(destination === "Account") setYouDetail("report"); setTab(destination); }}
             >
               <Icon size={20} />
               {label}
             </button>
           ))}
-          <button className="nav nav-create" onClick={() => setModal("post")}>
+          <button className="nav nav-create" data-tour="create" onClick={() => setModal("post")}>
             <Camera size={20} />
             Create a moment
           </button>
@@ -830,19 +855,28 @@ export default function Stride() {
           <div className="breadcrumb">Your future starts with showing up.</div>
           <div className="header-actions">
             <button
-              className="text-button"
+              className="text-button stride-account-trigger"
+              data-tour="account"
               onClick={() => (user ? setTab("Account") : setModal("account"))}
+              aria-label={user ? `Open account for ${profile || user.email || "you"}` : "Sign in to CapitalSense"}
             >
-              {!authReady ? "Loading…" : user ? "Account" : "Sign in"}
+              {!authReady ? <span>Loading...</span> : <>
+                <span className={`stride-account-avatar${user ? " signed-in" : ""}`}>
+                  {user && profilePicture ? <img src={profilePicture} alt="" referrerPolicy="no-referrer" /> : user ? (profile || user.email || "CS").slice(0, 2).toUpperCase() : "G"}
+                </span>
+                <span>{user ? (profile.trim().split(/\s+/)[0] || "Account") : "Sign in"}</span>
+              </>}
             </button>
             <button
               aria-label="Ask Bucks"
               className="bucks-header-button"
-              onClick={() => setTab("AI Guide")}
+              data-tour="bucks"
+              onClick={() => setTab("Bucks")}
             >
               <Sparkles size={20} />
               <span>Ask Bucks</span>
             </button>
+            <StrideGuidedTour signedIn={Boolean(user)} onSignIn={() => setModal("account")} onNavigate={(destination) => { setTab(destination); window.scrollTo({ top: 0 }); }} onCreateMoment={() => setModal("post")} />
             <button
               aria-label="Notifications"
               className="icon-btn"
@@ -882,7 +916,7 @@ export default function Stride() {
               account={() => setTab("Account")}
               funds={() => setTab("Funds")}
             />
-          ) : tab === "AI Guide" ? (
+          ) : tab === "Bucks" ? (
             <GuidePage
               user={user}
               saved={cloudSaved}
@@ -898,7 +932,17 @@ export default function Stride() {
               onSignIn={() => setModal("account")}
               notify={toast}
             />
-          ) : tab === "Account" ? (
+          ) : (tab as Tab) === "Feed" ? (
+            <TodayView
+              workspace={workspaceTools.workspace}
+              actions={workspaceTools}
+              signedIn={Boolean(user)}
+              onSignIn={() => setModal("account")}
+              onGoals={() => { setTab("Goals"); window.scrollTo({ top: 0 }); }}
+              onLearn={() => { setLearnDetail("hub"); setTab("Funds"); window.scrollTo({ top: 0 }); }}
+              onCamera={() => setModal("post")}
+            />
+          ) : tab === "Account" ? youDetail === "account" ? (
             <ProfilePage
               user={user}
               answers={answers}
@@ -913,11 +957,19 @@ export default function Stride() {
               notify={toast}
               onName={setProfile}
               onIdentity={setProfilePicture}
-              onGuide={() => setTab("AI Guide")}
+              onGuide={() => setTab("Bucks")}
               circles={() => {
                 setTab("Circles");
                 window.scrollTo({ top: 0 });
               }}
+            />
+          ) : (
+            <YouReport
+              workspace={workspaceTools.workspace}
+              signedIn={Boolean(user)}
+              onAccount={() => setYouDetail("account")}
+              onBucks={() => setTab("Bucks")}
+              onSignIn={() => setModal("account")}
             />
           ) : tab === "Circles" ? (
             <SocialHub
@@ -926,8 +978,12 @@ export default function Stride() {
               signIn={() => setModal("account")}
               notify={toast}
             />
-          ) : tab === "Funds" ? (
-            <FundResearch onInvest={openInvest} />
+          ) : tab === "Funds" ? learnDetail === "funds" ? (
+            <><button className="stride-back-link" onClick={() => setLearnDetail("hub")}>← Back to Learn</button><FundResearch onInvest={openInvest} /></>
+          ) : (
+            <LearnHub onFunds={() => setLearnDetail("funds")} onBucks={() => setTab("Bucks")} />
+          ) : tab === "Goals" ? (
+            <GoalsWorkspace workspace={workspaceTools.workspace} actions={workspaceTools} signedIn={Boolean(user)} onSignIn={() => setModal("account")} />
           ) : (
             <>
               {user && cloudSaved && (
@@ -948,12 +1004,12 @@ export default function Stride() {
               <div className="page-heading">
                 <div>
                   <div className="eyebrow">
-                    {tab === "Feed"
+                    {(tab as Tab) === "Feed"
                       ? "TODAY WITH BUCKS"
                       : "SMALL STEPS. REAL MOMENTUM."}
                   </div>
                   <h1>
-                    {tab === "Feed"
+                    {(tab as Tab) === "Feed"
                       ? "Your money, in motion."
                       : tab === "My journey"
                         ? "A future that feels like you."
@@ -962,7 +1018,7 @@ export default function Stride() {
                           : "Better, together."}
                   </h1>
                   <p>
-                    {tab === "Feed"
+                    {(tab as Tab) === "Feed"
                       ? "One clear move, your momentum, and the moments that keep the journey meaningful."
                       : tab === "My journey"
                         ? "Your progress is personal. Every small step counts."
@@ -980,9 +1036,9 @@ export default function Stride() {
                   <Camera size={22} />
                 </button>
               </div>
-              <div className={tab === "Feed" ? "columns" : "columns single-view"}>
+              <div className={(tab as Tab) === "Feed" ? "columns" : "columns single-view"}>
                 <section className="main-column">
-                  {tab === "Feed" ? (
+                  {(tab as Tab) === "Feed" ? (
                     <>
                       <NextMove
                         answers={answers}
@@ -1028,7 +1084,7 @@ export default function Stride() {
                         <Leaf size={18} />
                         <span>
                           Your community starts with you. Add a personal goal or
-                          photo; posts in this preview stay in this session.
+                          photo. Posts you have not published stay in this session.
                         </span>
                       </div>
                       <div className="feed-tabs">
@@ -1221,12 +1277,7 @@ export default function Stride() {
                       </nav>
                       {journeySection === "Overview" ? (
                         <>
-                          <NextMove
-                            answers={answers}
-                            start={start}
-                            account={() => setTab("Account")}
-                            research={() => setTab("Funds")}
-                          />
+                          <JourneyTimeline workspace={workspaceTools.workspace} onCamera={() => setModal("post")} />
                           <section className="journey-overview-grid">
                             <button onClick={() => setJourneySection("Spending")}>
                               <span className="journey-overview-icon sage"><Wallet size={20} /></span>
@@ -1250,7 +1301,7 @@ export default function Stride() {
                               <span className="text-button">See progress <ArrowRight size={15} /></span>
                             </button>
                           </section>
-                          <Bucks onAction={() => setTab("AI Guide")} compact />
+                          <Bucks onAction={() => setTab("Bucks")} compact />
                         </>
                       ) : journeySection === "Spending" ? (
                         <JourneySpending
@@ -1272,7 +1323,7 @@ export default function Stride() {
                           />
                           <ReviewToolkit
                             review={start}
-                            guide={() => setTab("AI Guide")}
+                            guide={() => setTab("Bucks")}
                           />
                         </>
                       )}
@@ -1353,7 +1404,7 @@ export default function Stride() {
                     </>
                   )}
                 </section>
-                {tab === "Feed" && <aside className="right-column">
+                {(tab as Tab) === "Feed" && <aside className="right-column">
                   <div className="panel streak-panel">
                     <div className="panel-title">
                       <span>YOUR MOMENTUM</span>
@@ -1420,11 +1471,11 @@ export default function Stride() {
         <nav className="mobile-nav" aria-label="Main navigation">
           {(
             [
-              { label: "Feed", display: "Home", icon: Home },
-              { label: "My journey", display: "Journey", icon: Activity },
-              { label: "Camera", icon: Camera },
-              { label: "Funds", display: "Research", icon: Layers },
-              { label: "Account", display: "Profile", icon: UserRound },
+              { label: "Feed", display: "Today", icon: Home },
+              { label: "Goals", display: "Goals", icon: Target },
+              { label: "Camera", display: "Camera", icon: Camera },
+              { label: "Funds", display: "Learn", icon: BookOpen },
+              { label: "Account", display: "You", icon: UserRound },
             ] as const
           ).map((item) => {
             const { label, icon: Icon } = item;
@@ -1432,6 +1483,7 @@ export default function Stride() {
             return (
             <button
               key={label}
+              data-tour={label === "Goals" ? "goals" : label === "Funds" ? "research" : label === "Camera" ? "create" : label === "Account" ? "profile" : "home"}
               aria-label={label === "Camera" ? "Capture a moment" : display}
               aria-current={
                 tab === label || (label === "Funds" && tab === "Invest")
@@ -1625,7 +1677,7 @@ export default function Stride() {
                       <span>
                         Your swipe choices are private. They are saved to your
                         account only if you choose to save your starting point,
-                        and aren’t sent to Gemini. We won’t infer your income,
+                        and aren’t sent to Bucks. We won’t infer your income,
                         affordability or investment risk from them.
                       </span>
                     </div>
@@ -1751,11 +1803,11 @@ export default function Stride() {
                       <span>
                         This is an educational profile, not a personalised fund
                         recommendation. You can register separately with
-                        AssetPlus; your answers and demo amount are not sent
+                        AssetPlus; your answers and planning amount are not sent
                         through the onboarding link.
                       </span>
                     </div>
-                    {explanation && <p className="ai-answer">{explanation}</p>}
+                    {explanation && <FormattedText className="ai-answer" text={explanation} />}
                     <button
                       className="primary wide"
                       onClick={() => {
@@ -1773,7 +1825,7 @@ export default function Stride() {
                       onClick={explain}
                     >
                       <Sparkles size={17} />
-                      {busy ? "Thinking…" : "Explain with Gemini"}
+                      {busy ? "Bucks is thinking…" : "Ask Bucks to explain"}
                     </button>
                     <button
                       className="secondary wide"
@@ -1810,6 +1862,8 @@ export default function Stride() {
                       ["small_win", "Small win"],
                       ["learning", "Learning"],
                       ["goal", "Goal"],
+                      ["why_i_started", "Why I started"],
+                      ["monthly_reflection", "Monthly reset"],
                     ] as const
                   ).map(([value, label]) => (
                     <button
@@ -1951,8 +2005,8 @@ export default function Stride() {
                     />
                     <span>
                       I’m 18 or older and consent to saving these answers for my
-                      private onboarding. If I request an AI explanation, my
-                      five financial answers will be sent to Google Gemini. I
+                      private onboarding. If I request an explanation from Bucks, my
+                      five financial answers will be securely processed to generate the explanation. I
                       can delete the saved onboarding in Settings.
                     </span>
                   </label>
@@ -2008,7 +2062,7 @@ export default function Stride() {
                 <p>
                   Account sessions are stored in this browser by Supabase. Saved
                   onboarding is private to your account. Photos and feed changes
-                  stay in this demo session. Gemini receives financial
+                  stay in this browser session unless you publish them. Bucks uses financial
                   questionnaire answers only when you request an explanation.
                 </p>
                 {user && (
@@ -2048,20 +2102,20 @@ export default function Stride() {
                     localStorage.removeItem("stride-profile");
                     localStorage.removeItem("stride-assessment");
                     localStorage.removeItem(
-                      "stride-demo-fund-shortlist:" + (user?.id || "guest"),
+                      "stride-fund-shortlist:" + (user?.id || "guest"),
                     );
-                    window.dispatchEvent(new Event("stride-demo-reset"));
+                    window.dispatchEvent(new Event("stride-session-reset"));
                     setProfile("");
                     setAnswers([]);
                     setEntries(initial);
                     setJoined([]);
                     setSaved([]);
                     setModal(null);
-                    toast("Local demo data cleared.");
+                    toast("Local session data cleared.");
                   }}
                 >
                   <LogOut size={17} />
-                  Clear local demo data
+                  Clear local session data
                 </button>
               </>
             )}

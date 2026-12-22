@@ -463,7 +463,7 @@ export default function FundResearch({ onInvest }: { onInvest: () => void }) {
                     <small>Maximum drawdown</small>
                     <strong className="negative">
                       {metrics.maxDrawdown === null
-                        ? "—"
+                        ? "Not available"
                         : metrics.maxDrawdown.toFixed(2) + "%"}
                     </strong>
                   </div>

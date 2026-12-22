@@ -99,13 +99,13 @@ export default function Account({
   }
   return (
     <>
-      <span className="eyebrow">YOUR FUTURE HAS A HOME</span>
-      <h2>{user ? "You’re signed in." : "A small step. Your own space."}</h2>
+      <span className="eyebrow">ONE ACCOUNT · EVERY CAPITALSENSE APP</span>
+      <h2>{user ? "Your CapitalSense account is connected." : "Sign in once. Keep moving."}</h2>
       {!supabase ? (
         <>
           <p>
             Account registration opens once the Supabase project is connected.
-            You can still explore the demo and vibe check.
+            You can still explore Stride and complete the vibe check.
           </p>
           <div className="info">
             The project URL and publishable key must be configured for this
@@ -115,20 +115,20 @@ export default function Account({
       ) : user ? (
         <>
           <p>
-            Signed in as {user.email}. Your saved onboarding is private to your
-            account.
+            Signed in as {user.email}. The same private identity now works
+            across the CapitalSense ecosystem.
           </p>
           <button
             className="secondary wide"
             onClick={async () => {
               setBusy(true);
-              const { error } = await supabase!.auth.signOut();
+              const { error } = await supabase!.auth.signOut({ scope: "local" });
               setBusy(false);
-              notify(error ? error.message : "Signed out.");
+              notify(error ? error.message : "Signed out of CapitalSense.");
             }}
             disabled={busy}
           >
-            Sign out
+            Sign out of CapitalSense
           </button>
         </>
       ) : sent ? (
@@ -148,7 +148,8 @@ export default function Account({
       ) : (
         <form onSubmit={signIn}>
           <p>
-            Your goals, saved in one place. Choose how you’d like to sign in.
+            Continue with Google to use the same account in Stride, BhavCheck
+            and every connected CapitalSense product.
           </p>
           <button
             type="button"

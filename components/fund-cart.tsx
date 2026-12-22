@@ -264,7 +264,7 @@ export default function FundCart({
     "Monthly SIP basket:",
     ...cart.map(
       (fund, index) =>
-        `${index + 1}. ${fund.name} (Regular Growth, code ${fund.schemeCode}) — ${money(fund.sipAmount)}/month`,
+        `${index + 1}. ${fund.name} (Regular Growth, code ${fund.schemeCode}): ${money(fund.sipAmount)}/month`,
     ),
     `Total monthly commitment: ${money(total)}`,
     `Simulation reviewed: ${simulationSummary}`,
@@ -310,7 +310,7 @@ export default function FundCart({
                 : step === 2
                   ? "Replay the selected SIPs using each scheme’s published NAV history."
                   : step === 3
-                    ? "Only basic request details—no PAN, OTP, bank account or documents."
+                    ? "Only basic request details, no PAN, OTP, bank account or documents."
                     : "Capital Sense gets the WhatsApp intimation, then guides AssetPlus onboarding."}
             </p>
           </div>
@@ -548,7 +548,7 @@ export default function FundCart({
             </div>
             <p className="simulation-disclaimer">
               <ShieldCheck size={16} />
-              Historical replay only—not a forecast. It excludes taxes, exit
+              Historical replay only, not a forecast. It excludes taxes, exit
               load, mandate failures and actual execution timing. The benchmark
               label is shown for context; no benchmark return is invented
               without verified TRI history.

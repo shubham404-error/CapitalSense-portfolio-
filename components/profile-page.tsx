@@ -207,12 +207,20 @@ export default function ProfilePage({
       );
       return;
     }
+    const { error: accountError } = await supabase
+      .from("account_profiles")
+      .upsert({
+        user_id: user.id,
+        display_name: draft.name.trim(),
+        username: draft.username,
+        updated_at: new Date().toISOString(),
+      });
     const next = { ...draft, name: draft.name.trim() };
     setProfile(next);
     setEditing(false);
     onName(next.name);
     onIdentity(next.photo || base + "/avatars/" + next.avatar + ".svg");
-    notify("Your profile is saved privately.");
+    notify(accountError ? "Your Stride profile is saved. CapitalSense identity sync will retry after the shared account update is available." : "Your CapitalSense profile is saved privately.");
   }
   return (
     <div className="profile-page">
@@ -322,14 +330,14 @@ export default function ProfilePage({
             onClick={
               user
                 ? async () => {
-                    const { error } = await supabase!.auth.signOut();
-                    notify(error ? error.message : "Signed out.");
+                    const { error } = await supabase!.auth.signOut({ scope: "local" });
+                    notify(error ? error.message : "Signed out of CapitalSense.");
                   }
                 : signIn
             }
           >
             {user ? <LogOut size={15} /> : <Lock size={15} />}{" "}
-            {user ? "Sign out of this account" : "Sign in to save your profile"}
+            {user ? "Sign out of CapitalSense" : "Sign in to save your profile"}
           </button>
         </div>
         <div className="profile-main">
@@ -546,7 +554,7 @@ export default function ProfilePage({
               <Sparkles size={23} />
             </span>
             <div>
-              <small>GEMINI / YOUR PRIVATE GUIDE</small>
+              <small>BUCKS / YOUR PRIVATE GUIDE</small>
               <h3>Make sense of your money mindset.</h3>
               <p>Get an explanation of your saved profile and next steps.</p>
             </div>
@@ -618,7 +626,7 @@ export default function ProfilePage({
                 {report.complete
                   ? saved
                     ? "Saved answers"
-                    : "Session preview"
+                    : "Session only"
                   : "Not assessed"}
               </span>
             </div>

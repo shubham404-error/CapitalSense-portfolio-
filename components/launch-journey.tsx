@@ -192,11 +192,11 @@ export function ReviewToolkit({
         <div>
           <h3>Understand your starting point.</h3>
           <p>
-            Ask Gemini to explain your saved profile, its constraints and what
+            Ask Bucks to explain your saved profile, its constraints and what
             needs a closer look.
           </p>
           <button className="text-button" onClick={guide}>
-            Open my private guide <ArrowRight size={15} />
+            Open Bucks <ArrowRight size={15} />
           </button>
         </div>
       </div>
