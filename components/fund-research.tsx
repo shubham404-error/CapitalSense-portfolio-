@@ -74,6 +74,7 @@ export default function FundResearch({ onInvest }: { onInvest: () => void }) {
     setSnapshot(null);
     setNavError("");
     if (!entry) {
+      setFetching(false);
       setNavError(
         "MFAPI has no verified Regular Growth match for this launch fund.",
       );
@@ -171,7 +172,7 @@ export default function FundResearch({ onInvest }: { onInvest: () => void }) {
         <div className="research-heading-actions">
           <span className="fund-data-badge">
             <span />
-            MFAPI CONNECTED
+            NAV SOURCE · MFAPI
           </span>
           <button
             className="sip-cart-button"
@@ -400,7 +401,7 @@ export default function FundResearch({ onInvest }: { onInvest: () => void }) {
               <X />
             </button>
             <span className="eyebrow">
-              REGULAR GROWTH · DIRECT MFAPI RESULT
+              REGULAR GROWTH · MFAPI
             </span>
             <h2>{selected.name}</h2>
             {fetching && (

@@ -24,6 +24,18 @@ export function parseHistory(value:unknown,code:string,now=Date.now()):NavHistor
 }
 export async function historyMfapi(code:string,signal:AbortSignal):Promise<NavHistory>{
  if(!/^\d{4,9}$/.test(code))throw Error('Choose a valid scheme code.');
+ const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+ // The Pages demo has no Worker. On the main site prefer the same-origin API.
+ if (base === '/stride' || !base) {
+   let body: unknown;
+   try {
+     body = await json(base + '/api/mf/' + code + '/', signal);
+   } catch (err) {
+     if (signal.aborted) throw err;
+     if (err instanceof Error && err.message.includes('rate limiting')) throw err;
+   }
+   if (body !== undefined) return parseHistory(body,code);
+ }
  return parseHistory(await json(MFAPI_BASE+'/mf/'+code,signal),code);
 }
 function subtractMonths(date:string,months:number){const d=new Date(date+'T00:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return d.toISOString().slice(0,10)}

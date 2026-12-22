@@ -979,9 +979,9 @@ export default function Stride() {
               notify={toast}
             />
           ) : tab === "Funds" ? learnDetail === "funds" ? (
-            <><button className="stride-back-link" onClick={() => setLearnDetail("hub")}>← Back to Learn</button><FundResearch onInvest={openInvest} /></>
+            <><button className="stride-back-link" onClick={() => { setLearnDetail("hub"); window.scrollTo({top:0, behavior:"instant"}); }}>← Back to Learn</button><FundResearch onInvest={openInvest} /></>
           ) : (
-            <LearnHub onFunds={() => setLearnDetail("funds")} onBucks={() => setTab("Bucks")} />
+            <LearnHub onFunds={() => { setLearnDetail("funds"); window.scrollTo({top:0, behavior:"instant"}); }} onBucks={() => setTab("Bucks")} />
           ) : tab === "Goals" ? (
             <GoalsWorkspace workspace={workspaceTools.workspace} actions={workspaceTools} signedIn={Boolean(user)} onSignIn={() => setModal("account")} />
           ) : (
@@ -1500,6 +1500,7 @@ export default function Stride() {
               onClick={() => {
                 if (label === "Camera") setModal("post");
                 else {
+                  if (label === "Funds") setLearnDetail("hub");
                   setTab(label);
                   window.scrollTo({ top: 0, behavior: "instant" });
                 }

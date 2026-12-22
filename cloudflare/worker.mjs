@@ -1,3 +1,5 @@
+import { navHistory } from './nav-history.mjs';
+import mapping from '../config/fund-mfapi-map.json' with { type: 'json' };
 const STRIDE_PREFIX = "/stride";
 const GUIDE_PATH = `${STRIDE_PREFIX}/api/guide`;
 
@@ -43,6 +45,9 @@ async function guide(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const match = url.pathname.match(/^\/stride\/api\/mf\/(\d{4,9})\/?$/);
+    if (match) return navHistory(request, match[1], mapping.funds);
 
     if (url.pathname === GUIDE_PATH) {
       return guide(request, env);

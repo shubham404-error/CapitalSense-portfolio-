@@ -151,3 +151,21 @@ h1,h2,h3{font-family:'Bricolage Grotesque Variable','Manrope Variable',Arial,san
 .sidebar .nav{min-height:43px;padding:10px 15px}
 .sidebar .side-bottom{padding-top:22px}
 @media(max-height:860px) and (min-width:701px){.sidebar .side-note{display:none}.sidebar>.byline{margin-bottom:18px}}
+
+/* Keep every header action reachable without widening the phone viewport. */
+@media (max-width: 700px) {
+  .app .workspace { min-width: 0; max-width: 100%; }
+  .app .workspace > header { padding-inline: clamp(8px, 3vw, 18px); gap: 4px; }
+  .workspace > header .mobile-brand { flex: 0 1 100px; min-width: 0; }
+  .workspace > header .mobile-brand .stride-wordmark { max-width: 100%; height: auto; }
+  .workspace > header .header-actions { flex: none; gap: 2px; }
+  .workspace > header .header-actions > button {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: clamp(40px, 11vw, 44px); height: 42px; min-width: 0; padding: 0;
+  }
+  .workspace > header .header-actions .tour-launcher .tour-launcher-copy { display: none; }
+  .workspace > header .header-actions .tour-launcher { box-shadow: none; }
+  .workspace .mobile-nav { width: 100%; max-width: 100vw; box-sizing: border-box; padding-inline: 6px; }
+  .workspace .mobile-nav > button { min-width: 0; flex: 1 1 0; min-height: 48px; }
+  .workspace .mobile-nav > button span { font-size: 11px !important; }
+}
