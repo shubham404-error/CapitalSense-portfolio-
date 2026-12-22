@@ -40,6 +40,8 @@ jobs:
             stride-source/package-lock.json
             website-source/package-lock.json
       - name: Build existing website
+        env:
+          DEPLOY_TARGET: github-pages
         working-directory: website-source
         run: |
           npm ci --no-audit --no-fund
