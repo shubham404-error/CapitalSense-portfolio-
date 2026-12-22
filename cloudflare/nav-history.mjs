@@ -8,7 +8,7 @@ export async function navHistory(request, code, funds, load = (url, options) => 
   const timer = setTimeout(() => controller.abort(), 10000);
   try {
     const response = await load('https://api.mfapi.in/mf/' + code, {
-      redirect:'error', signal:controller.signal, headers:{Accept:'application/json'},
+      redirect:'manual', signal:controller.signal, headers:{Accept:'application/json'},
     });
     if (!response.ok) return fail(response.status === 429 ? 429 : 502,'NAV provider unavailable');
     if (!response.headers.get('content-type')?.includes('json')) return fail(502,'Invalid provider format');
@@ -19,7 +19,8 @@ export async function navHistory(request, code, funds, load = (url, options) => 
       'Cache-Control':'public, max-age=300, s-maxage=900, stale-if-error=3600',
       'X-Content-Type-Options':'nosniff',
     }});
-  } catch {
+  } catch (error) {
+    console.warn('nav_provider_error', code, error instanceof Error ? error.name : 'unknown');
     return fail(503, 'Fund history is temporarily unavailable');
   } finally {
     clearTimeout(timer);
