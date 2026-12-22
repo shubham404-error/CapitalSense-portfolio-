@@ -6,9 +6,9 @@ const products = [
 
 export function ProductRibbon() {
   return (
-    <nav className="product-ribbon" aria-label="CapitalSense products">
-      <span className="product-ribbon-label">CapitalSense ecosystem</span>
-      <div className="product-ribbon-links">
+    <nav className="ecosystem-switcher" aria-label="CapitalSense products">
+      <span className="ecosystem-switcher-title">CapitalSense ecosystem</span>
+      <div className="ecosystem-switcher-links">
         {products.map((product) => (
           <a
             key={product.label}
