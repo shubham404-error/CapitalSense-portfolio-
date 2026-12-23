@@ -74,35 +74,37 @@ export function HabitPassport({
       <div className="launch-section-title">
         <div>
           <span className="eyebrow">YOUR HABIT PASSPORT</span>
-          <h2>A journey worth showing up for.</h2>
+          <h2>See the actions you have taken.</h2>
         </div>
         <CalendarDays size={25} />
       </div>
-      <p>Keep the meaning of your progress. Keep your amounts to yourself.</p>
+      <p>Return to your goals, review what has changed, and capture the moments that keep you going. Your amounts stay private.</p>
       <div className="passport-stats">
         <div>
-          <small>Verified contribution months</small>
-          <strong>-</strong>
-          <span>Awaiting provider connection</span>
+          <small>Start with a goal</small>
+          <strong>Plan</strong>
+          <span>Choose a target and a monthly action.</span>
         </div>
         <div>
-          <small>Your next milestone</small>
-          <strong>First confirmed month</strong>
-          <span>A registration is the beginning, not a contribution.</span>
+          <small>Keep checking in</small>
+          <strong>Review</strong>
+          <span>Adjust your plan when your life changes.</span>
         </div>
       </div>
       <div className="passport-empty">
         <Leaf size={27} />
-        <h3>Your financial story starts here.</h3>
+        <h3>Make progress visible to yourself.</h3>
         <p>
-          AssetPlus activity is not synced to Stride yet. Once confirmed
-          transaction data is connected, your completed months can appear here.
-          Until then, we won’t guess your progress.
+          Create a goal, follow a habit and save a moment worth remembering.
+          Stride can show those actions now.
         </p>
       </div>
       <details>
-        <summary>What will count toward my passport?</summary>
+        <summary>How are investment contributions counted?</summary>
         <p>
+          AssetPlus activity is not connected to Stride yet, so investment
+          contributions are not shown as completed here. When a verified
+          connection is available, the following rules will apply.
           Only confirmed contributions can earn verified credit. Planned,
           pending or failed payments do not count. Multiple funds in one month
           still count as one month. Pauses and reversals must be reflected

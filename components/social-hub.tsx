@@ -56,7 +56,7 @@ export default function SocialHub({ user, displayName, signIn, notify }: Props) 
     finally { setBusy(""); }
   }
 
-  if (!user) return <section className="social-hub social-locked"><span className="social-hero-icon"><Lock /></span><span className="eyebrow">YOUR PEOPLE, YOUR PACE</span><h1>Connections stay private.</h1><p>Sign in to send requests, choose who sees connection-only Moments, and keep control of your circle.</p><button className="primary" onClick={signIn}>Sign in to continue</button></section>;
+  if (!user) return <section className="social-hub social-locked"><span className="social-hero-icon"><Lock /></span><span className="eyebrow">YOUR PEOPLE, YOUR PACE</span><h1>Connections stay private.</h1><p>Share a small win with people you trust: “I reviewed my goal this month and adjusted my plan.” Only accepted connections can see a Moment you share with your circle. You choose the audience and keep amounts private.</p><button className="primary" onClick={signIn}>Sign in to find your circle</button></section>;
   if (unavailable) return <section className="social-hub social-locked"><span className="social-hero-icon"><ShieldCheck /></span><span className="eyebrow">SECURE SOCIAL LAYER</span><h1>Connections are almost ready.</h1><p>The interface is complete. Apply the secure social database migration to turn requests and notifications on.</p></section>;
 
   return <section className="social-hub">
