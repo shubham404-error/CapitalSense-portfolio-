@@ -19,3 +19,4 @@
 .moneyInput:focus-within{outline:3px solid #fa8b65;outline-offset:4px}
 .moneyInput input:focus-visible{outline:none}
 :global(html[data-theme="dark"]) .moneyInput{background:#202d24;border-color:#536256;color:#f1f2ed}
+:global(html[data-theme="dark"]) .primary{background:#d87343!important;color:#111713!important}
