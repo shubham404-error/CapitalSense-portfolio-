@@ -20,3 +20,5 @@
 .moneyInput input:focus-visible{outline:none}
 :global(html[data-theme="dark"]) .moneyInput{background:#202d24;border-color:#536256;color:#f1f2ed}
 :global(html[data-theme="dark"]) .primary{background:#d87343!important;color:#111713!important}
+:global(html[data-theme="dark"]) .foundationHead small{color:#c5cec3}
+:global(html[data-theme="dark"]) .badge{background:#3b4c3d;color:#f1f2ed}
