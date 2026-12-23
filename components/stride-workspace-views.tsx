@@ -18,7 +18,7 @@ export function TodayView({workspace,actions,onGoals,onLearn,onCamera,onReview,o
       <article className={styles.pulse}><span className={styles.kicker}>Your base</span><div className={styles.pulseTop}><strong>{assessment.state}</strong><ShieldCheck size={24}/></div><p>{assessment.known?`${assessment.coverage.toFixed(1)} months of essential commitments are currently covered.`:"Answer only the foundation questions that can change your next move."}</p><button className={styles.link} onClick={onGoals}>Review foundation <ChevronRight size={16}/></button></article>
     </section>
     <section className={styles.todayRow}>
-      <button className={styles.smallCard} onClick={onCamera}><Camera/><span><b>Capture the moment</b><small>Keep a private note, goal update or lesson.</small></span></button>
+      <button className={styles.smallCard} data-tour="create" onClick={onCamera}><Camera/><span><b>Capture the moment</b><small>Keep a private note, goal update or lesson.</small></span></button>
       <button className={styles.smallCard} onClick={onLearn}><BookOpen/><span><b>Learn for this decision</b><small>Open one useful explanation, not a content feed.</small></span></button>
       <button className={styles.smallCard} onClick={onReview}><RefreshCw/><span><b>Review my progress</b><small>See your foundation, goals and next step.</small></span></button>
     </section>

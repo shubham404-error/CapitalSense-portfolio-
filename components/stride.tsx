@@ -1474,7 +1474,7 @@ export default function Stride() {
             [
               { label: "Feed", display: "Today", icon: Home },
               { label: "Goals", display: "Goals", icon: Target },
-              { label: "Camera", display: "Camera", icon: Camera },
+              { label: "My journey", display: "Journey", icon: Activity },
               { label: "Funds", display: "Learn", icon: BookOpen },
               { label: "Account", display: "You", icon: UserRound },
             ] as const
@@ -1484,27 +1484,18 @@ export default function Stride() {
             return (
             <button
               key={label}
-              data-tour={label === "Goals" ? "goals" : label === "Funds" ? "research" : label === "Camera" ? "create" : label === "Account" ? "profile" : "home"}
-              aria-label={label === "Camera" ? "Camera: capture a moment" : display}
+              data-tour={label === "Goals" ? "goals" : label === "Funds" ? "research" : label === "My journey" ? "journey" : label === "Account" ? "profile" : "home"}
+              aria-label={display}
               aria-current={
                 tab === label || (label === "Funds" && tab === "Invest")
                   ? "page"
                   : undefined
               }
-              className={
-                label === "Camera"
-                  ? "nav-camera"
-                  : tab === label || (label === "Funds" && tab === "Invest")
-                    ? "orange"
-                    : ""
-              }
+              className={tab === label || (label === "Funds" && tab === "Invest") ? "orange" : ""}
               onClick={() => {
-                if (label === "Camera") setModal("post");
-                else {
-                  if (label === "Funds") setLearnDetail("hub");
-                  setTab(label);
-                  window.scrollTo({ top: 0, behavior: "instant" });
-                }
+                if (label === "Funds") setLearnDetail("hub");
+                setTab(label);
+                window.scrollTo({ top: 0, behavior: "instant" });
               }}
             >
               <Icon size={22} />
