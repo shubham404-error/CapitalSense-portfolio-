@@ -865,8 +865,8 @@ export default function Stride() {
               aria-label={user ? `Open account for ${profile || user.email || "you"}` : "Sign in to CapitalSense"}
             >
               {!authReady ? <span>Loading...</span> : <>
-                <span className={`stride-account-avatar${user ? " signed-in" : ""}`}>
-                  {user && profilePicture ? <img src={profilePicture} alt="" referrerPolicy="no-referrer" /> : user ? (profile || user.email || "CS").slice(0, 2).toUpperCase() : "G"}
+                <span aria-hidden="true" className={`stride-account-avatar${user ? " signed-in" : ""}`}>
+                  {user && profilePicture ? <img src={profilePicture} alt="" referrerPolicy="no-referrer" /> : <UserRound size={18} />}
                 </span>
                 <span>{user ? (profile.trim().split(/\s+/)[0] || "Account") : "Sign in"}</span>
               </>}
@@ -902,11 +902,7 @@ export default function Stride() {
                   src={profilePicture}
                   alt=""
                 />
-              ) : profile ? (
-                profile.slice(0, 2).toUpperCase()
-              ) : (
-                "YO"
-              )}
+              ) : <UserRound size={18} aria-hidden="true" />}
             </button>
           </div>
         </header>
@@ -1489,7 +1485,7 @@ export default function Stride() {
             <button
               key={label}
               data-tour={label === "Goals" ? "goals" : label === "Funds" ? "research" : label === "Camera" ? "create" : label === "Account" ? "profile" : "home"}
-              aria-label={label === "Camera" ? "Capture a moment" : display}
+              aria-label={label === "Camera" ? "Camera: capture a moment" : display}
               aria-current={
                 tab === label || (label === "Funds" && tab === "Invest")
                   ? "page"

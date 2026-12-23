@@ -74,7 +74,7 @@ export default function StrideGuidedTour({ signedIn, onSignIn, onNavigate, onCre
   const start = () => { setShowPrompt(false); setIndex(0); setOpen(true); };
   const explore = () => { if ("destination" in step && step.destination) onNavigate(step.destination); if ("create" in step && step.create) onCreateMoment(); setOpen(false); window.scrollTo({ top: 0 }); };
   return <>
-    <button className={`tour-launcher${showPrompt ? " is-prompt" : ""}`} type="button" onClick={start} aria-label="Take a guided tour of Stride"><span className="tour-launcher-icon" aria-hidden="true">?</span><span className="tour-launcher-copy">{showPrompt ? "New here? Take tour" : "Tour"}</span></button>
+    <button className={`tour-launcher${showPrompt ? " is-prompt" : ""}`} type="button" onClick={start} aria-label={showPrompt ? "New here? Take tour of Stride" : "Tour Stride"}><span className="tour-launcher-icon" aria-hidden="true">?</span><span className="tour-launcher-copy">{showPrompt ? "New here? Take tour" : "Tour"}</span></button>
     {open && <div className="tour-overlay" role="presentation"><section ref={cardRef} className="tour-card" data-placement={position?.placement} role="dialog" aria-labelledby="tour-title" style={{ "--tour-top": `${position?.top ?? 12}px`, "--tour-left": `${position?.left ?? 12}px`, visibility: position ? "visible" : "hidden" } as CSSProperties}>
       <header><span>{index + 1} of {steps.length}</span><button type="button" onClick={finish}>Skip tour</button></header><div className="tour-progress" aria-hidden="true"><i style={{ width: `${((index + 1) / steps.length) * 100}%` }} /></div>
       <span className="tour-eyebrow">{step.eyebrow}</span><h2 id="tour-title">{step.title}</h2><p>{step.copy}</p>
