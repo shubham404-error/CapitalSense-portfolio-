@@ -24,7 +24,7 @@ export function YouTubeStory() {
           className="story-video-poster"
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label="Play Why CapitalSense on YouTube"
+          aria-label="Watch the story on YouTube"
         >
           <img
             src="/media/home/borrowed-conviction-video.jpg"

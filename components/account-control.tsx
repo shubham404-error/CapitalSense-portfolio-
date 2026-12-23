@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { UserRound } from 'lucide-react';
 import { useAccount } from './account-provider';
 
 const initials = (value: string) => value.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'CS';
@@ -25,7 +26,7 @@ export function AccountControl() {
 
   return <>
     <button className="account-trigger" type="button" disabled={!ready} onClick={() => dialog.current?.showModal()} aria-label={user ? `Open account for ${label}` : 'Sign in to CapitalSense'}>
-      {user && avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className={user ? undefined : 'google-avatar'}>{user ? initials(label) : 'G'}</span>}
+      {user && avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span aria-hidden="true" className={user ? undefined : 'google-avatar'}><UserRound size={18} /></span>}
       <b>{user ? shortLabel : 'Sign in'}</b>
     </button>
     <dialog ref={dialog} className="account-dialog" aria-labelledby="account-title">

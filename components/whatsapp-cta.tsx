@@ -18,7 +18,7 @@ export function WhatsAppCta({
       href={whatsappUrl}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with CapitalSense on WhatsApp Business"
+      aria-label={typeof children === 'string' ? `${children} on WhatsApp` : 'Chat on WhatsApp'}
     >
       <MessageCircle size={17} aria-hidden="true" />
       {children}
