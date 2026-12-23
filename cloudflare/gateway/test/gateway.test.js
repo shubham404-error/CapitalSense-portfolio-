@@ -51,6 +51,12 @@ test("preserves legacy Intelligence paths when redirecting to BhavCheck", async 
   assert.equal(nested.headers.get("location"), "https://capitalsense.trade/bhavcheck/screener/?view=leaders");
 });
 
+test("sends the duplicate ecosystem page to products", async () => {
+  const response = await gateway.fetch(new Request("https://capitalsense.trade/ecosystem/?from=bookmark"), env);
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "https://capitalsense.trade/products/?from=bookmark");
+});
+
 test("returns an explicit failure when a product binding is unavailable", async () => {
   const response = await gateway.fetch(new Request("https://capitalsense.trade/paisaan/"), { ...env, PAISAAN: undefined });
   assert.equal(response.status, 503);

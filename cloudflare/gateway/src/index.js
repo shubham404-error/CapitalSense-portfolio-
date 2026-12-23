@@ -91,6 +91,12 @@ export default {
       return secure(legacyBhavCheckRedirect(request, pathname));
     }
 
+    if (pathname === "/ecosystem" || pathname === "/ecosystem/") {
+      const destination = new URL(request.url);
+      destination.pathname = "/products/";
+      return secure(Response.redirect(destination, 308));
+    }
+
     if (pathname === "/paisaan/mutual-funds" || pathname.startsWith("/paisaan/mutual-funds/")) {
       return secure(movedMutualFundsRedirect(request));
     }
