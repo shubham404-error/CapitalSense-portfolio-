@@ -15,3 +15,7 @@
 :global(html[data-theme="dark"]) :is(.formGrid input,.formGrid select,.editor input,.editor select,.moneyInput){background:#1b271f;color:#f1f2ed;border-color:#536256}
 :global(html:not([data-theme="dark"])) :is(.kicker,.link){color:#a73512}
 :global(html:not([data-theme="dark"])) .smallCard small{color:#62655e}
+
+.moneyInput:focus-within{outline:3px solid #fa8b65;outline-offset:4px}
+.moneyInput input:focus-visible{outline:none}
+:global(html[data-theme="dark"]) .moneyInput{background:#202d24;border-color:#536256;color:#f1f2ed}
