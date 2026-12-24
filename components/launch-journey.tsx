@@ -34,7 +34,7 @@ export function NextMove({
         ". Review these before committing money to a fund."
       : report.capacity === "Limited by timeline"
         ? "Review access needs and your ability to bear losses before choosing a fund."
-        : "Your answers are a starting point. Compare the launch shortlist before choosing what to research further.";
+        : "Your answers are a starting point. Review your goal and the decisions that shape it.";
   const action = !report.complete
     ? start
     : report.foundation || report.capacity === "Limited by timeline"
@@ -54,7 +54,7 @@ export function NextMove({
             ? "Find my starting point"
             : report.foundation || report.capacity === "Limited by timeline"
               ? "Review my financial foundations"
-              : "Research the shortlist"}
+              : "Explore learning"}
           <ArrowRight size={16} />
         </button>
         <small>Based on your confirmed answers · You choose your pace</small>
@@ -114,7 +114,7 @@ export function HabitPassport({
       </details>
       <div className="launch-actions">
         <button className="primary" onClick={research}>
-          Research funds first <ArrowRight size={16} />
+          Explore learning <ArrowRight size={16} />
         </button>
         <button className="secondary" onClick={share}>
           Capture my reason <ArrowRight size={16} />

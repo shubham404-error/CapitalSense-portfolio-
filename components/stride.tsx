@@ -10,7 +10,6 @@ import Bucks from "./bucks";
 import AssetPlusOnboarding from "./assetplus-onboarding";
 import { investmentProvider } from "../lib/investment-provider";
 import ProfilePage from "./profile-page";
-import FundResearch from "./fund-research";
 import GuidePage from "./guide-page";
 import FormattedText from "./formatted-text";
 import ShareComposer from "./share-composer";
@@ -325,7 +324,6 @@ export default function Stride() {
     [cloudSaved, setCloudSaved] = useState(false);
   const [profilePicture, setProfilePicture] = useState("");
   const [investFrom, setInvestFrom] = useState<Tab>("Funds");
-  const [learnDetail, setLearnDetail] = useState<"hub" | "funds">("hub");
   const [youDetail, setYouDetail] = useState<"report" | "account">("report");
   const workspaceTools = useStrideWorkspace(user);
   const [journeySection, setJourneySection] =
@@ -796,7 +794,7 @@ export default function Stride() {
               key={label}
               className={tab === destination ? "nav active" : "nav"}
               data-tour={destination === "Goals" ? "goals" : destination === "My journey" ? "journey" : destination === "Funds" ? "research" : destination === "Account" ? "profile" : destination === "Circles" ? "community" : "home"}
-              onClick={() => { if(destination === "Funds") setLearnDetail("hub"); if(destination === "Account") setYouDetail("report"); setTab(destination); }}
+              onClick={() => { if(destination === "Account") setYouDetail("report"); setTab(destination); }}
             >
               <Icon size={20} />
               {label}
@@ -939,7 +937,7 @@ export default function Stride() {
               signedIn={Boolean(user)}
               onSignIn={() => setModal("account")}
               onGoals={() => { setTab("Goals"); window.scrollTo({ top: 0 }); }}
-              onLearn={() => { setLearnDetail("hub"); setTab("Funds"); window.scrollTo({ top: 0 }); }}
+              onLearn={() => { setTab("Funds"); window.scrollTo({ top: 0 }); }}
               onReview={() => { setYouDetail("report"); setTab("Account"); window.scrollTo({ top: 0 }); }}
               onCamera={() => setModal("post")}
             />
@@ -979,10 +977,8 @@ export default function Stride() {
               signIn={() => setModal("account")}
               notify={toast}
             />
-          ) : tab === "Funds" ? learnDetail === "funds" ? (
-            <><button className="stride-back-link" onClick={() => { setLearnDetail("hub"); window.scrollTo({top:0, behavior:"instant"}); }}>← Back to Learn</button><FundResearch onInvest={openInvest} /></>
-          ) : (
-            <LearnHub onFunds={() => { setLearnDetail("funds"); window.scrollTo({top:0, behavior:"instant"}); }} onBucks={() => setTab("Bucks")} />
+          ) : tab === "Funds" ? (
+            <LearnHub onBucks={() => setTab("Bucks")} />
           ) : tab === "Goals" ? (
             <GoalsWorkspace workspace={workspaceTools.workspace} actions={workspaceTools} signedIn={Boolean(user)} onSignIn={() => setModal("account")} />
           ) : (
@@ -1337,8 +1333,8 @@ export default function Stride() {
                       >
                         <Layers size={24} />
                         <span>
-                          <b>Research the 22 launch funds</b>
-                          <small>Add funds to your SIP cart and simulate the basket.</small>
+                          <b>Explore Stride learning</b>
+                          <small>Understand goals, habits and financial decisions.</small>
                         </span>
                         <ArrowUpRight size={20} />
                       </button>
@@ -1399,7 +1395,7 @@ export default function Stride() {
                         <h3>Your circle is coming together.</h3>
                         <p>
                           Private circles are not open yet. Your personal
-                          journey and fund research are available now.
+                          journey and learning are available now.
                         </p>
                       </div>
                     </>
@@ -1493,7 +1489,6 @@ export default function Stride() {
               }
               className={tab === label || (label === "Funds" && tab === "Invest") ? "orange" : ""}
               onClick={() => {
-                if (label === "Funds") setLearnDetail("hub");
                 setTab(label);
                 window.scrollTo({ top: 0, behavior: "instant" });
               }}
@@ -1837,7 +1832,7 @@ export default function Stride() {
                         setTab("Funds");
                       }}
                     >
-                      Research the shortlist <ArrowRight size={17} />
+                      Explore learning <ArrowRight size={17} />
                     </button>
                   </>
                 )}

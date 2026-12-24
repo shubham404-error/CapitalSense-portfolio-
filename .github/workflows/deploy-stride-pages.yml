@@ -18,8 +18,6 @@ jobs:
       id-token: write
     outputs:
       backend_status: ${{ steps.readiness.outputs.summary }}
-      category_images: ${{ steps.stride.outputs.category_images }}
-      mfapi_status: ${{ steps.stride.outputs.mfapi_status }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out Stride
@@ -55,21 +53,9 @@ jobs:
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: |
           npm ci --no-audit --no-fund
-          node scripts/sync-category-images.mjs
-          node scripts/check-mfapi.mjs
           npm run typecheck
           npm run test:backend
           npm run build:pages
-      - name: Retain the downloaded artwork in the repository
-        working-directory: stride-source
-        run: |
-          git add public/fund-categories public/data-sources
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Retain category artwork and MFAPI response evidence"
-            git push origin HEAD:feature/sip-social-app
-          fi
       - name: Check live Supabase public endpoints
         id: readiness
         working-directory: stride-source
@@ -86,7 +72,7 @@ jobs:
         with:
           path: website-source/out
   deploy:
-    name: "Publish · ${{ needs.build.outputs.category_images }} images · MFAPI ${{ needs.build.outputs.mfapi_status }} · ${{ needs.build.outputs.backend_status }}"
+    name: "Publish · ${{ needs.build.outputs.backend_status }}"
     needs: build
     runs-on: ubuntu-latest
     environment:

@@ -3,7 +3,6 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/bricolage-grotesque';
 import './globals.css';
-import './research-simulator.css';
 import EcosystemFooter from '../components/ecosystem-footer';
 import ProductRibbon from '../components/product-ribbon';
 import './dark.css';
