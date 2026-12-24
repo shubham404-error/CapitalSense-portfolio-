@@ -5,7 +5,7 @@ const strideIssues = [
  ['Sign-in link not received','Check the email address you entered, then look in spam or promotions. Request a new link from the Stride sign-in dialog if needed. Never share a sign-in link with anyone.'],
  ['Unable to sign in with Google','Use the same Google account you used before. If the account picker closes or sign-in fails, return to Stride and try the email link option.'],
  ['Goal or habit did not save','Check that you are signed in, then return to Goals and look for your plan. If the page says it is still saving, wait for a result before leaving.'],
- ['Fund information looks out of date','Open the fund detail and check the date shown beside its data. Research can update on a different schedule from your goals and habits.'],
+ ['Learning page will not open','Return to Today, then open Learn again. If a link still fails, use the Stride guide in the footer or contact support with the page name.'],
  ['Change my profile or privacy settings','Open You, then Account and privacy. You can update your profile and review your private data controls there.'],
  ['Delete my Stride account','Open You, then Account and privacy. The Privacy & account section contains the account deletion control and explains what it removes.'],
 ];
