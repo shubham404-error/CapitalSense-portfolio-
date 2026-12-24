@@ -60,6 +60,56 @@ html[data-theme="dark"] .mobile-nav button span { color: #c5d0c3; }
 html[data-theme="dark"] .mobile-nav button.orange span,
 html[data-theme="dark"] .mobile-nav button.nav-camera span { color: #ffad83; }
 
+/* Bucks has its own page surfaces, including answer and offline states. */
+html[data-theme="dark"] .guide-hero { background:#27372d; border-color:#526558; }
+html[data-theme="dark"] .guide-hero .eyebrow { color:#ffc6a5; }
+html[data-theme="dark"] .guide-hero h2 { color:#f3f4ee; }
+html[data-theme="dark"] .guide-hero p { color:#d1dbd0; }
+html[data-theme="dark"] .guide-orb { box-shadow:0 0 0 18px #e8a8731a,0 0 0 40px #e8a8730e; }
+html[data-theme="dark"] .guide-conversation { background:#202d24; color:#f1f2ed; border-color:#465448; }
+html[data-theme="dark"] .guide-panel-heading { border-color:#536256; }
+html[data-theme="dark"] .guide-panel-heading b,
+html[data-theme="dark"] .guide-empty h2,
+html[data-theme="dark"] .guide-context h3 { color:#f1f2ed; }
+html[data-theme="dark"] .guide-panel-heading small,
+html[data-theme="dark"] .guide-empty p,
+html[data-theme="dark"] .guide-context :is(p,li,small) { color:#c8d2c7; }
+html[data-theme="dark"] .guide-state { background:#314336; border-color:#607363; color:#e6eee3; }
+html[data-theme="dark"] .guide-mark { background:#453528; color:#ffad83; }
+html[data-theme="dark"] .guide-empty { color:#d1d8c7; }
+html[data-theme="dark"] .guide-empty .round-icon { background:#3c4d3b; color:#e0eecf; }
+html[data-theme="dark"] .profile-private { background:#26372d; border-color:#536256; color:#d3ddcf; }
+html[data-theme="dark"] .guide-question { background:#2c3b30; color:#d6c19c; }
+html[data-theme="dark"] .guide-question p,
+html[data-theme="dark"] .guide-answer p,
+html[data-theme="dark"] .guide-thinking p { color:#d0d9cd; }
+html[data-theme="dark"] .guide-thinking { color:#f3ba91; }
+html[data-theme="dark"] .guide-answer .eyebrow { color:#ffbb94; }
+html[data-theme="dark"] .guide-error { background:#422d25; border-color:#785042; color:#ffe3d2; }
+html[data-theme="dark"] .guide-error p { color:#f5c9b2; }
+html[data-theme="dark"] .guide-generate { border-color:#536256; }
+html[data-theme="dark"] .guide-prompt-list button { background:#27372d; border-color:#536256; color:#e6ede2; }
+html[data-theme="dark"] .guide-prompt-list button.selected { background:#573729; border-color:#d58b62; color:#ffe1c8; }
+html[data-theme="dark"] .guide-fallback-notice { background:#39402f; border-color:#776a46; }
+html[data-theme="dark"] .guide-fallback-notice p { color:#e4dfcc; }
+
+/* The signed-in profile is a set of nested cards, not the workspace shell. */
+html[data-theme="dark"] .profile-page :is(.identity-card,.profile-analytics,.profile-editor,.shared-moments-panel,.profile-circle-link) { background:#202d24; color:#f1f2ed; border-color:#465448; }
+html[data-theme="dark"] .profile-page .identity-cover { background:#4a382f; color:#f6d0b5; }
+html[data-theme="dark"] .profile-page .identity-cover b { color:#fff0e4; }
+html[data-theme="dark"] .profile-page .identity-pill { color:#d2e4c6; }
+html[data-theme="dark"] .profile-page :is(.identity-body h2,.profile-section-title h2,.investor-summary h3,.response-map h3,.profile-test-copy h2,.profile-guide-entry h3,.profile-mini-card b,.profile-circle-link>span,.risk-grid strong) { color:#f1f2ed; }
+html[data-theme="dark"] .profile-page :is(.identity-handle,.identity-facts,.identity-footer,.profile-mini-card p,.profile-circle-link small,.profile-test-copy p,.profile-test-copy small,.profile-analytics p,.profile-guide-entry p,.investor-summary p,.response-map p,.risk-grid article p,.profile-insight p,.shared-moments-panel p) { color:#c8d2c7; }
+html[data-theme="dark"] .profile-page :is(.profile-mini-card,.investor-summary,.investor-summary.pending,.risk-grid article,.shared-empty) { background:#293a2f; border-color:#4b6050; }
+html[data-theme="dark"] .profile-page :is(.profile-test-card,.profile-guide-entry) { background:#3a342b; border-color:#665746; }
+html[data-theme="dark"] .profile-page .profile-guide-entry>span { background:#594333; color:#ffbf9b; }
+html[data-theme="dark"] .profile-page :is(.profile-test-copy .eyebrow,.profile-guide-entry small) { color:#ffd1af; }
+html[data-theme="dark"] .profile-page :is(.profile-section-title .eyebrow,.investor-summary small,.investor-summary.pending small,.analytics-footer>span,.response-map-header span,.response-dimension>div>span,.risk-grid article>div,.shared-empty,.profile-guide-entry) { color:#c7d3c5; }
+html[data-theme="dark"] .profile-page :is(.analysis-status,.profile-insight) { background:#344336; border-color:#5b6c56; color:#e0e9d8; }
+html[data-theme="dark"] .profile-page :is(.response-dimension b,.analytics-footer .text-button,.profile-editor label) { color:#dce7d8; }
+html[data-theme="dark"] .profile-page .field { color:#dce7d8; }
+html[data-theme="dark"] .profile-page .mini-swipe-card.front>span { color:#665235; }
+
 /* Shared product switcher, anchored above the app shell. */
 .ecosystem-switcher{position:relative;z-index:95;display:flex;width:min(900px,calc(100% - 20px));height:48px;align-items:center;gap:24px;margin:8px auto;padding:5px 12px 5px 18px;border:1px solid #3b5a50;border-radius:999px;background:#102820;color:#e8f0e9;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
 .ecosystem-switcher-title{flex:none;color:#bac9bf;font-size:12px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
