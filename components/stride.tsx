@@ -329,7 +329,7 @@ export default function Stride() {
   const [journeySection, setJourneySection] =
     useState<JourneySection>("Overview");
   useEffect(() => {
-    const destinations: Record<string, Tab> = { "#goals": "Goals", "#research": "Funds", "#learn": "Funds", "#journey": "My journey", "#community": "Circles", "#account": "Account", "#you": "Account" };
+    const destinations: Record<string, Tab> = { "#goals": "Goals", "#research": "Funds", "#learn": "Funds", "#bucks": "Bucks", "#journey": "My journey", "#community": "Circles", "#account": "Account", "#you": "Account" };
     const syncHash = () => {
       const destination = destinations[window.location.hash];
       if (destination) setTab(destination);

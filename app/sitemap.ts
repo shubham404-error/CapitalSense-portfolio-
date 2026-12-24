@@ -7,5 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: 'https://capitalsense.trade/stride/',
     changeFrequency: 'weekly',
     priority: 0.9,
+  }, {
+    url: 'https://capitalsense.trade/stride/guide/',
+    changeFrequency: 'monthly',
+    priority: 0.6,
   }];
 }

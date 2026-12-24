@@ -9,7 +9,7 @@ for (const destination of ['Today', 'Goals', 'Journey', 'Learn', 'Community', 'Y
   assert(stride.includes(`label: "${destination}"`), `desktop navigation is missing ${destination}`);
 }
 
-for (const destination of ['Today', 'Goals', 'Camera', 'Learn', 'You']) {
+for (const destination of ['Today', 'Goals', 'Journey', 'Learn', 'You']) {
   assert(stride.includes(`display: "${destination}"`), `mobile navigation is missing ${destination}`);
 }
 

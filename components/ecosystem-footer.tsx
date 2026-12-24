@@ -8,7 +8,7 @@ export default function EcosystemFooter() {
       <small>Stride supports learning and habit-building. It does not execute investments or provide personal financial advice.</small>
     </div>
     <div className="ecosystem-sitemap">
-      <nav aria-label="Stride sitemap"><strong>Stride</strong><a href="/stride/">Today</a><a href="/stride/#research">Learn</a><a href="/stride/#journey">My journey</a><a href="/stride/#account">Account</a></nav>
+      <nav aria-label="Stride sitemap"><strong>Stride</strong><a href="/stride/">Today</a><a href="/stride/guide/">Guide</a><a href="/stride/#research">Learn</a><a href="/stride/#journey">My journey</a><a href="/stride/#account">Account</a></nav>
       <nav aria-label="CapitalSense products"><strong>Products</strong><a href="/bhavcheck/">BhavCheck</a><a href="/stride/" aria-current="page">Stride</a></nav>
       <nav aria-label="CapitalSense information"><strong>Information</strong><a href="/about/">About</a><a href="/disclosures/">Disclosures</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
     </div>

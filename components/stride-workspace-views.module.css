@@ -22,3 +22,5 @@
 :global(html[data-theme="dark"]) .primary{background:#d87343!important;color:#111713!important}
 :global(html[data-theme="dark"]) .foundationHead small{color:#c5cec3}
 :global(html[data-theme="dark"]) .badge{background:#3b4c3d;color:#f1f2ed}
+
+.learnActions{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.guideLink{display:inline-flex;align-items:center;gap:7px;color:#244e3a;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}.guideLink:focus-visible{outline:3px solid #f4511e;outline-offset:4px;border-radius:4px}:global(html[data-theme="dark"]) .guideLink{color:#c7e3bb}
