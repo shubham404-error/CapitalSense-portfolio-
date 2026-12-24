@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Compass, Flag, Footprints, RotateCcw } from "lucide-react";
 import styles from "./stride-trail.module.css";
 
@@ -51,6 +51,11 @@ export default function StrideTrail() {
   const route = routes[routeIndex];
   const stop = route.stops[stopIndex];
   const selectRoute = (index: number) => { setRouteIndex(index); setStopIndex(0); };
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("route");
+    const index = routes.findIndex((item) => item.id === requested);
+    if (index >= 0) selectRoute(index);
+  }, []);
 
   return <main className={styles.page} id="main-content" tabIndex={-1}>
     <div className={styles.topline}><a href={`${appBase}/`}>← Back to Stride</a><span>Stride field guide / 01</span></div>
@@ -67,11 +72,11 @@ export default function StrideTrail() {
     <section className={styles.mapSection} id="choose-path" aria-labelledby="choose-title">
       <div className={styles.sectionHead}><span className={styles.eyebrow}>Choose your route</span><h2 id="choose-title">Where are you today?</h2><p>You can switch routes at any time. This guide does not change or save your Stride data.</p></div>
       <div className={styles.routeTabs} aria-label="Choose a Stride journey">
-        {routes.map((item, index) => <button type="button" key={item.id} className={index === routeIndex ? styles.selected : ""} aria-pressed={index === routeIndex} onClick={() => selectRoute(index)}><item.icon size={19} aria-hidden="true" /><span>{item.label}</span><ArrowRight size={16} aria-hidden="true" /></button>)}
+        {routes.map((item, index) => <a key={item.id} href={`${appBase}/guide/?route=${item.id}#choose-path`} className={index === routeIndex ? styles.selected : ""} aria-current={index === routeIndex ? "true" : undefined} onClick={(event) => { event.preventDefault(); selectRoute(index); window.history.replaceState(null, "", `?route=${item.id}#choose-path`); }}><item.icon size={19} aria-hidden="true" /><span>{item.label}</span><ArrowRight size={16} aria-hidden="true" /></a>)}
       </div>
 
       <div className={styles.mapLayout}>
-        <div className={styles.scene} style={{ backgroundImage: `url('${appBase}/stride-guide-mountains.jpg')` }} role="img" aria-label="A winding trail climbs through layered green mountains towards the sun">
+        <div className={styles.scene} style={{ backgroundImage: `url('${appBase}/stride-guide-mountains.jpg')` }} role="group" aria-label="Mountain trail checkpoints">
           <div className={styles.sceneCaption}><span>THE STRIDE TRAIL</span><strong>{route.label}</strong></div>
           <svg className={styles.routeLine} viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"><path d="M30 604 C144 520 195 517 310 505 S542 480 566 403 S491 359 660 344 S831 315 806 242 S886 191 921 129" /></svg>
           {route.stops.map((item, index) => <button type="button" key={item.title} className={`${styles.marker} ${styles[`marker${index}`]} ${index === stopIndex ? styles.activeMarker : ""}`} aria-label={`Stop ${index + 1}: ${item.title}`} aria-current={index === stopIndex ? "step" : undefined} onClick={() => setStopIndex(index)}>{index + 1}</button>)}
