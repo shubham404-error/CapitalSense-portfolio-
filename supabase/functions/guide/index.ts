@@ -2,10 +2,10 @@ import {createClient} from 'npm:@supabase/supabase-js@2';
 import {answerBucks,assembleBucksContext} from './context.ts';
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get('origin')||'';
- const allowed=(Deno.env.get('ALLOWED_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean);
- const headers={'Access-Control-Allow-Origin':allowed.includes(origin)?origin:'null','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Content-Type':'application/json'};
+ const allowed=new Set([...(Deno.env.get('ALLOWED_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean),'https://capitalsense.trade']);
+ const headers={'Access-Control-Allow-Origin':allowed.has(origin)?origin:'null','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Content-Type':'application/json'};
  const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
- if(!allowed.includes(origin))return reply({error:'Origin not permitted.'},403);
+ if(!allowed.has(origin))return reply({error:'Origin not permitted.'},403);
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
  if(req.method!=='POST')return reply({error:'Method not permitted.'},405);
  try{
