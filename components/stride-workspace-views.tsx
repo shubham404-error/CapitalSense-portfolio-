@@ -57,13 +57,16 @@ export function JourneyTimeline({workspace}:{workspace:Workspace}){const events=
 
 export function JourneySnapshot({workspace,onGoals,onBucks}:{workspace:Workspace;onGoals:()=>void;onBucks:()=>void}){
   const priority=todayPriority(workspace);
-  const activeGoals=workspace.goals.filter(goal=>goal.status==="active").length;
+  const active=workspace.goals.filter(goal=>goal.status==="active");
+  const activeGoals=active.length;
+  const leadingGoal=active[0];
+  const projection=leadingGoal?projectGoal(leadingGoal):null;
   const activeHabits=workspace.habits.filter(habit=>habit.status==="active").length;
   const completed=workspace.checkIns.length;
   return <section className={styles.journeySnapshot} aria-labelledby="journey-snapshot-title">
     <span className={styles.kicker}>Your progress story</span>
-    <h2 id="journey-snapshot-title">{activeGoals?`${activeGoals} active ${activeGoals===1?"goal":"goals"}. One next move.`:"Start with one meaningful goal."}</h2>
-    <p>{activeGoals?`${activeHabits} connected ${activeHabits===1?"habit":"habits"} · ${completed} completed ${completed===1?"action":"actions"}. These are your recorded steps, not an investment performance score.`:"A goal gives your actions a reason. You can add a habit once the path is clear."}</p>
+    <h2 id="journey-snapshot-title">{leadingGoal?`${leadingGoal.name}: ${projection?.gap?`${inr(projection.gap)} projected gap`:"on path in this model"}`:"Start with one meaningful goal."}</h2>
+    <p>{leadingGoal?`Based on your saved monthly amount and deadline, using the goal’s planning assumptions. ${activeHabits} connected ${activeHabits===1?"habit":"habits"} · ${completed} completed ${completed===1?"action":"actions"}${activeGoals>1?` · ${activeGoals-1} other active ${activeGoals===2?"goal":"goals"}`:""}. This is a projection, not investment performance.`:"A goal gives your actions a reason. You can add a habit once the path is clear."}</p>
     <div className={styles.snapshotAction}><div><small>THE NEXT USEFUL MOVE</small><strong>{priority.title}</strong><span>{priority.reason}</span></div><button className={styles.primary} onClick={onGoals}>Open Goals<ArrowRight size={17}/></button></div>
     <button className={styles.link} onClick={onBucks}>Ask Bucks to explain this picture <ArrowRight size={16}/></button>
   </section>
