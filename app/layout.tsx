@@ -6,6 +6,7 @@ import './globals.css';
 import EcosystemFooter from '../components/ecosystem-footer';
 import ProductRibbon from '../components/product-ribbon';
 import './dark.css';
+import './bucks.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://capitalsense.trade/'),
   title: 'Stride by CapitalSense | Build better financial habits',
