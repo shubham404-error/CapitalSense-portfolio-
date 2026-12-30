@@ -64,7 +64,7 @@ Deno.serve(async(req:Request)=>{
   const validObservationIds=new Set(context.observations.map((item)=>item.id));
   const validSourceIds=new Set([...validObservationIds,...context.goals.map((item)=>item.id),...context.habits.map((item)=>item.id)]);
   if(answer.observation_ids.some((id)=>!validObservationIds.has(id))||answer.source_ids.some((id)=>!validSourceIds.has(id)))return reply({error:'Bucks could not verify its source references.'},503);
-  const {error:saveError}=await admin.from('bucks_messages').insert([{thread_id:thread,user_id:user.id,role:'user',content:question,context_version:context.context_version},{thread_id:thread,user_id:user.id,role:'bucks',content:answer.text,context_version:context.context_version,source_ids:answer.source_ids}]);
+  const {error:saveError}=await admin.from('bucks_messages').insert([{thread_id:thread,user_id:user.id,role:'user',content:question,context_version:context.context_version,source_ids:[]},{thread_id:thread,user_id:user.id,role:'bucks',content:answer.text,context_version:context.context_version,source_ids:answer.source_ids}]);
   if(saveError)return reply({error:'Your answer could not be saved, so it was not shown.'},503);
   return reply({...answer,thread_id:thread,mode:'contextual_builtin'});
  }

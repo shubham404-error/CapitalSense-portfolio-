@@ -29,6 +29,7 @@ const ts=require('typescript');
  assert.equal((await call({question:'How concentrated are my holdings?'})).status,400);
  const first=await call({question:'How concentrated are my holdings?',consent:true});
  assert.equal(first.status,200);assert.match(first.body.text,/60\.0%/);assert.equal(first.body.mode,'contextual_builtin');
+ assert.deepEqual(rows.bucks_messages.find(message=>message.role==='user').source_ids,[]);
  const history=await call({action:'history'});assert.equal(history.status,200);assert.equal(history.body.messages.length,2);assert.equal(history.body.thread_id,first.body.thread_id);
  assert.deepEqual(history.body.messages.find(message=>message.role==='bucks').source_ids,['largest-holding-share']);
  activeUser=other;
