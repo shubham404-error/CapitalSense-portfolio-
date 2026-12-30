@@ -109,6 +109,16 @@ html[data-theme="dark"] .profile-page :is(.analysis-status,.profile-insight) { b
 html[data-theme="dark"] .profile-page :is(.response-dimension b,.analytics-footer .text-button,.profile-editor label) { color:#dce7d8; }
 html[data-theme="dark"] .profile-page .field { color:#dce7d8; }
 html[data-theme="dark"] .profile-page .mini-swipe-card.front>span { color:#665235; }
+html[data-theme="dark"] .vibe-card { background:#29382c; border-color:#607363; box-shadow:0 10px 0 -5px #314336,0 20px 0 -10px #39483b; color:#f1f2ed; }
+html[data-theme="dark"] .vibe-card h2 { color:#f1f2ed; }
+html[data-theme="dark"] .vibe-card p { color:#d3ded1; }
+html[data-theme="dark"] .vibe-card small { color:#bdcbbd; }
+html[data-theme="dark"] .modal:not(.camera-modal) .secondary { background:#3b4c3d; border-color:#607363; color:#f1f2ed; }
+html[data-theme="dark"] .modal .options button { background:#29382c; border-color:#526558; color:#e5ece2; }
+html[data-theme="dark"] .modal .options button.chosen { background:#573729; border-color:#d58b62; color:#ffe1c8; }
+html[data-theme="dark"] .modal:not(.camera-modal) .info { background:#29382c; color:#d3ded1; }
+html[data-theme="dark"] .modal .result-summary { background:#29382c; border-color:#526558; }
+html[data-theme="dark"] .modal .result-summary b { color:#f1f2ed; }
 
 /* Shared product switcher, anchored above the app shell. */
 .ecosystem-switcher{position:relative;z-index:95;display:flex;width:min(900px,calc(100% - 20px));height:48px;align-items:center;gap:24px;margin:8px auto;padding:5px 12px 5px 18px;border:1px solid #3b5a50;border-radius:999px;background:#102820;color:#e8f0e9;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
