@@ -21,11 +21,11 @@ export async function loadBucksHistory(client:SupabaseClient){
   if(error?.context instanceof Response){status=error.context.status;const payload=await error.context.json().catch(()=>null);if(typeof payload?.error==='string')message=payload.error}
   throw new GuideRequestError(message,status===403?'account':'unavailable',status);
  }
- return {threadId:typeof data?.thread_id==='string'?data.thread_id:null,messages:Array.isArray(data?.messages)?data.messages as BucksMessage[]:[]};
+ return {threadId:typeof data?.thread_id==='string'?data.thread_id:null,consented:data?.consented===true,messages:Array.isArray(data?.messages)?data.messages as BucksMessage[]:[]};
 }
 
-export async function askBucks(client:SupabaseClient,question:string,threadId:string|null,signal?:AbortSignal){
- const {data,error}=await client.functions.invoke('guide',{body:{question,thread_id:threadId},signal,timeout:30000});
+export async function askBucks(client:SupabaseClient,question:string,threadId:string|null,consented:boolean,signal?:AbortSignal){
+ const {data,error}=await client.functions.invoke('guide',{body:{question,thread_id:threadId,consent:consented},signal,timeout:30000});
  if(error||data?.error){
   let message=typeof data?.error==='string'?data.error:'Bucks could not answer right now.';
   if(error?.context instanceof Response){

@@ -20,12 +20,12 @@ Deno.serve(async(req:Request)=>{
   if(!entitlement?.enabled)return reply({error:'Bucks portfolio chat is available to invited clients only.'},403);
  }
  if(requestBody?.action==='history'){
-  const {data:thread,error:threadError}=await client.from('bucks_threads').select('id').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  const {data:thread,error:threadError}=await client.from('bucks_threads').select('id,consent_version').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
   if(threadError)return reply({error:'Bucks history is unavailable.'},503);
-  if(!thread)return reply({thread_id:null,messages:[]});
+  if(!thread)return reply({thread_id:null,consented:false,messages:[]});
   const {data:messages,error:messageError}=await client.from('bucks_messages').select('id,role,content,context_version,source_ids,created_at').eq('user_id',user.id).eq('thread_id',thread.id).order('sequence',{ascending:false}).limit(40);
   if(messageError)return reply({error:'Bucks history is unavailable.'},503);
-  return reply({thread_id:thread.id,messages:(messages||[]).reverse()});
+  return reply({thread_id:thread.id,consented:thread.consent_version==='2026-12-30',messages:(messages||[]).reverse()});
  }
  if(typeof requestBody?.question==='string'){
   const question=requestBody.question.trim();
@@ -37,11 +37,13 @@ Deno.serve(async(req:Request)=>{
   const threadId=typeof requestBody.thread_id==='string'&&/^[0-9a-f-]{36}$/i.test(requestBody.thread_id)?requestBody.thread_id:null;
   let thread:string;
   if(threadId){
-   const {data,error}=await client.from('bucks_threads').select('id').eq('id',threadId).eq('user_id',user.id).maybeSingle();
+   const {data,error}=await client.from('bucks_threads').select('id,consent_version').eq('id',threadId).eq('user_id',user.id).maybeSingle();
    if(error||!data)return reply({error:'This conversation is unavailable.'},404);
+   if(data.consent_version!=='2026-12-30')return reply({error:'Review and accept the Bucks context notice again.'},400);
    thread=data.id;
   }else{
-   const {data,error}=await admin.from('bucks_threads').insert({user_id:user.id}).select('id').single();
+   if(requestBody.consent!==true)return reply({error:'Agree to use your saved Stride context before starting Bucks.'},400);
+   const {data,error}=await admin.from('bucks_threads').insert({user_id:user.id,consent_version:'2026-12-30'}).select('id').single();
    if(error||!data)return reply({error:'Could not start a private Bucks conversation.'},503);
    thread=data.id;
   }
@@ -55,8 +57,8 @@ Deno.serve(async(req:Request)=>{
   ]);
   if(onboarding.error||profile.error||holdings.error||goals.error||habits.error||prior.error)return reply({error:'Your saved context could not be loaded. No answer was created.'},503);
   if(!onboarding.data?.adult_confirmed)return reply({error:'Save your onboarding with consent first.'},400);
-  const context=assembleBucksContext({onboarding:onboarding.data,profile:profile.data,holdings:holdings.data||[],goals:goals.data||[],habits:habits.data||[],today:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())});
   const recent=(prior.data||[]).reverse();
+  const context=assembleBucksContext({onboarding:onboarding.data,profile:profile.data,holdings:holdings.data||[],goals:goals.data||[],habits:habits.data||[],recentTurns:recent,today:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())});
   const effectiveQuestion=/^(and|what about|why|how so|explain that)/i.test(question)&&recent.length? `${recent.filter((item)=>item.role==='user').at(-1)?.content||''} ${question}`:question;
   const answer=answerBucks(effectiveQuestion,context);
   const validObservationIds=new Set(context.observations.map((item)=>item.id));

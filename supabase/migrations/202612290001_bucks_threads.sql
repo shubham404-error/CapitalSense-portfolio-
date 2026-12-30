@@ -10,6 +10,8 @@ create policy bucks_entitlements_owner_read on public.bucks_entitlements for sel
 create table public.bucks_threads (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
+  consent_version text not null check(consent_version='2026-12-30'),
+  consented_at timestamptz not null default now(),
   created_at timestamptz not null default now()
 );
 create index bucks_threads_owner_created on public.bucks_threads(user_id,created_at desc);

@@ -30,7 +30,7 @@ insert into public.onboarding(user_id,display_name,adult_confirmed,consent_versi
 assert.equal((await db.query('select * from public.onboarding')).rows.length,1);
 await db.exec('reset role');
 await db.exec(`insert into public.bucks_entitlements(user_id,enabled) values ('11111111-1111-1111-1111-111111111111',true)`);
-const bucksThread=(await db.query(`insert into public.bucks_threads(user_id) values ('11111111-1111-1111-1111-111111111111') returning id`)).rows[0].id;
+const bucksThread=(await db.query(`insert into public.bucks_threads(user_id,consent_version) values ('11111111-1111-1111-1111-111111111111','2026-12-30') returning id`)).rows[0].id;
 await db.exec(`insert into public.bucks_messages(thread_id,user_id,role,content) values ('${bucksThread}','11111111-1111-1111-1111-111111111111','user','How is my buffer?')`);
 await db.exec(`set role authenticated;set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'`);
 await assert.rejects(()=>db.exec(`insert into public.bucks_messages(thread_id,user_id,role,content) values ('${bucksThread}','11111111-1111-1111-1111-111111111111','bucks','Forged response')`));

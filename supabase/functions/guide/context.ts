@@ -9,7 +9,7 @@ const finite = (value: unknown): value is number => typeof value === "number" &&
 const money = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 const pct = (value: number) => `${value.toFixed(1)}%`;
 
-export function assembleBucksContext(input: { onboarding: OnboardingRow; profile: ProfileRow; holdings: HoldingRow[]; goals: GoalRow[]; habits: HabitRow[]; today: string }) {
+export function assembleBucksContext(input: { onboarding: OnboardingRow; profile: ProfileRow; holdings: HoldingRow[]; goals: GoalRow[]; habits: HabitRow[]; today: string; recentTurns?: Array<{role:string;content:string}> }) {
   const holdings = input.holdings.slice(0, 100).map((row) => ({
     id: row.id, name: String(row.payload.name ?? "").slice(0, 180),
     invested: finite(row.payload.invested) ? row.payload.invested : null,
@@ -38,6 +38,7 @@ export function assembleBucksContext(input: { onboarding: OnboardingRow; profile
     portfolio: { provenance: "self_reported", holdings, known_value_count: known.length, total_count: holdings.length, reported_value_total: totalValue > 0 && known.length === holdings.length ? totalValue : null },
     goals: input.goals.slice(0, 30).map((row) => ({ id: row.id, label: row.name, target: row.target, current_savings: row.current_savings, deadline: row.deadline, status: row.status })),
     habits: input.habits.slice(0, 30).map((row) => ({ id: row.id, goal_id: row.goal_id ?? null, label: row.name, next_check_in: row.next_check_in, last_completed_at: row.last_completed_at, status: row.status })),
+    conversation: { recent_turns: (input.recentTurns??[]).slice(-8).filter((row)=>row.role==='user'||row.role==='bucks').map((row)=>({role:row.role,content:String(row.content).slice(0,500)})) },
     observations,
     missing_information: [...(holdings.length && known.length < holdings.length ? [`Current value missing for ${holdings.length - known.length} holding(s)`] : []), ...(!input.profile ? ["Financial foundation has not been saved"] : [])],
   };

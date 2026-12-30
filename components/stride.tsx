@@ -11,7 +11,6 @@ import AssetPlusOnboarding from "./assetplus-onboarding";
 import { investmentProvider } from "../lib/investment-provider";
 import ProfilePage from "./profile-page";
 import GuidePage from "./guide-page";
-import FormattedText from "./formatted-text";
 import ShareComposer from "./share-composer";
 import SocialHub from "./social-hub";
 import SocialNotifications from "./social-notifications";
@@ -29,8 +28,6 @@ import {
   type MomentAudience,
   type MomentType,
 } from "../lib/social-client";
-import { isGuideUnavailable, requestGuide } from "../lib/guide-client";
-import { setRuleGuideAnswers } from "../lib/rule-guide";
 import LensStudio from "./lens-studio";
 import { supabase, oauthReturnFailed } from "../lib/supabase";
 import type { User } from "@supabase/supabase-js";
@@ -312,8 +309,7 @@ export default function Stride() {
     [joined, setJoined] = useState<string[]>([]),
     [saved, setSaved] = useState<Array<number | string>>([]),
     [shareEntry, setShareEntry] = useState<Entry>(initial[0]),
-    [busy, setBusy] = useState(false),
-    [explanation, setExplanation] = useState("");
+    [busy, setBusy] = useState(false);
   const [vibeStep, setVibeStep] = useState(0),
     [vibeAnswers, setVibeAnswers] = useState<(boolean | null)[]>([]),
     [drag, setDrag] = useState(0),
@@ -368,9 +364,6 @@ export default function Stride() {
       active = false;
     };
   }, [user?.id]);
-  const [guideError, setGuideError] = useState("");
-  const guideAbort = useRef<AbortController | null>(null);
-  useEffect(() => () => guideAbort.current?.abort(), []);
   const pointerStart = useRef<number | null>(null);
   function vote(value: boolean | null) {
     const next = [...vibeAnswers, value];
@@ -424,10 +417,7 @@ export default function Stride() {
     };
   }, []);
   useEffect(() => {
-    guideAbort.current?.abort();
     setBusy(false);
-    setExplanation("");
-    setGuideError("");
     setAnswers([]);
     setVibeAnswers([]);
     setProfile("");
@@ -680,14 +670,11 @@ export default function Stride() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
   const start = () => {
-    guideAbort.current?.abort();
     setBusy(false);
-    setGuideError("");
     setStep(0);
     setSelected("");
     setAnswers([]);
     setCloudSaved(false);
-    setExplanation("");
     setVibeStep(0);
     setVibeDone(false);
     setVibeAnswers([]);
@@ -719,8 +706,6 @@ export default function Stride() {
       if (error) throw error;
       setProfile(name.trim());
       setCloudSaved(true);
-      setExplanation("");
-      setGuideError("");
       setSaveConsent(false);
       setModal(null);
       toast("Your starting point is saved privately to your account.");
@@ -732,7 +717,7 @@ export default function Stride() {
       setBusy(false);
     }
   }
-  async function explain() {
+  function explain() {
     if (!user) {
       setModal("account");
       return;
@@ -743,34 +728,9 @@ export default function Stride() {
       );
       return;
     }
-    setRuleGuideAnswers(answers);
-    if (!supabase) {
-      setGuideError("AI_UNAVAILABLE");
-      setTab("Bucks");
-      return;
-    }
-    guideAbort.current?.abort();
-    const controller = new AbortController();
-    guideAbort.current = controller;
     setModal(null);
     setTab("Bucks");
-    setBusy(true);
-    setGuideError("");
-    try {
-      const text = await requestGuide(supabase, controller.signal);
-      if (!controller.signal.aborted) setExplanation(text);
-    } catch (e) {
-      if (!controller.signal.aborted)
-        setGuideError(
-          isGuideUnavailable(e)
-            ? "AI_UNAVAILABLE"
-            : e instanceof Error
-              ? e.message
-              : "Could not generate an explanation.",
-        );
-    } finally {
-      if (!controller.signal.aborted) setBusy(false);
-    }
+    window.scrollTo({top:0,behavior:"instant"});
   }
   return (
     <div className="app">
@@ -918,17 +878,12 @@ export default function Stride() {
             <GuidePage
               user={user}
               saved={cloudSaved}
-              answer={explanation}
-              error={guideError}
-              busy={busy}
-              onExplain={explain}
               onStart={start}
               onReview={() => {
                 setStep(5);
                 setModal("quiz");
               }}
               onSignIn={() => setModal("account")}
-              notify={toast}
             />
           ) : (tab as Tab) === "Feed" ? (
             <TodayView
@@ -1795,7 +1750,6 @@ export default function Stride() {
                         through the onboarding link.
                       </span>
                     </div>
-                    {explanation && <FormattedText className="ai-answer" text={explanation} />}
                     <button
                       className="primary wide"
                       onClick={() => {
@@ -1993,9 +1947,9 @@ export default function Stride() {
                     />
                     <span>
                       I’m 18 or older and consent to saving these answers for my
-                      private onboarding. If I request an explanation from Bucks, my
-                      five financial answers will be securely processed to generate the explanation. I
-                      can delete the saved onboarding in Settings.
+                      private onboarding. Bucks asks separately before using my
+                      saved goals, habits and manual holdings in a private conversation.
+                      I can delete the saved onboarding in Settings.
                     </span>
                   </label>
                   <button
@@ -2050,8 +2004,9 @@ export default function Stride() {
                 <p>
                   Account sessions are stored in this browser by Supabase. Saved
                   onboarding is private to your account. Photos and feed changes
-                  stay in this browser session unless you publish them. Bucks uses financial
-                  questionnaire answers only when you request an explanation.
+                  stay in this browser session unless you publish them. Invited
+                  clients can ask Bucks to explain their saved context after
+                  agreeing to the private conversation.
                 </p>
                 {user && (
                   <button

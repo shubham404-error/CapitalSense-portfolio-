@@ -2,7 +2,7 @@
 
 Status: implementation in review on `feat/bucks-context-chat`. The branch adds an invitation-gated, server-assembled JSON context, deterministic portfolio observations, private conversation history, and a responsive chat screen. It does not yet add client document upload, vision extraction, or advisor review workflow. The branch must remain out of production until the Stride Supabase migration and Edge Function are deployed and tested together.
 
-The new portfolio answers currently use deterministic, evidence-limited rules; they are not a general language model. Existing one-shot onboarding explanations still use the legacy guide path. Real client documents must not be submitted to an unpaid Gemini tier. A trusted document extraction path and a privacy-appropriate conversational model are separate release gates.
+The new portfolio answers currently use deterministic, evidence-limited rules; they are not a general language model. The Stride UI no longer calls the legacy one-shot Gemini path, which remains in the Edge Function for compatibility until old callers are audited. Real client documents must not be submitted to an unpaid Gemini tier. A trusted document extraction path and a privacy-appropriate conversational model are separate release gates.
 
 ## Product contract
 

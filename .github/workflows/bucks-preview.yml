@@ -7,6 +7,7 @@ on:
       - 'app/layout.tsx'
       - 'components/bucks-chat.tsx'
       - 'components/guide-page.tsx'
+      - 'components/stride.tsx'
       - 'lib/guide-client.ts'
       - 'supabase/functions/guide/**'
       - 'supabase/migrations/202612290001_bucks_threads.sql'
