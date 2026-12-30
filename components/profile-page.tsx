@@ -60,7 +60,6 @@ type Props = {
   onName: (s: string) => void;
   onIdentity: (s: string) => void;
   onGuide: () => void;
-  circles: () => void;
 };
 export default function ProfilePage({
   user,
@@ -74,7 +73,6 @@ export default function ProfilePage({
   onName,
   onIdentity,
   onGuide,
-  circles,
 }: Props) {
   const [profile, setProfile] = useState<Profile>(empty),
     [draft, setDraft] = useState<Profile>(empty),
@@ -318,13 +316,6 @@ export default function ProfilePage({
               </p>
             </div>
           </section>
-          <button className="profile-circle-link" onClick={circles}>
-            <Users size={19} />
-            <span>
-              Find your circle<small>Good company. No comparisons.</small>
-            </span>
-            <ArrowUpRight size={18} />
-          </button>
           <button
             className="profile-session"
             onClick={

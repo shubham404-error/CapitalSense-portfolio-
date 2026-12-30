@@ -16,7 +16,8 @@ import SocialHub from "./social-hub";
 import SocialNotifications from "./social-notifications";
 import MomentManager from "./moment-manager";
 import StrideGuidedTour from "./stride-guided-tour";
-import { GoalsWorkspace, JourneyTimeline, LearnHub, TodayView, YouReport } from "./stride-workspace-views";
+import { GoalsWorkspace, JourneySnapshot, JourneyTimeline, TodayView, YouReport } from "./stride-workspace-views";
+import StrideTrail from "./stride-trail";
 import { useStrideWorkspace } from "../lib/use-stride-workspace";
 import { compressedSharePhoto } from "../lib/share-post";
 import {
@@ -331,6 +332,7 @@ export default function Stride() {
       if (destination) setTab(destination);
       if (window.location.hash === "#account") setYouDetail("account");
       if (window.location.hash === "#you") setYouDetail("report");
+      if (window.location.hash === "#journey" && new URLSearchParams(window.location.search).get("journey") === "investments") setJourneySection("Investments");
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -745,25 +747,20 @@ export default function Stride() {
               { label: "Today", destination: "Feed", icon: Home },
               { label: "Goals", destination: "Goals", icon: Target },
               { label: "Journey", destination: "My journey", icon: Activity },
-              { label: "Learn", destination: "Funds", icon: BookOpen },
-              { label: "Community", destination: "Circles", icon: Users },
+              { label: "Guide", destination: "Funds", icon: BookOpen },
               { label: "You", destination: "Account", icon: UserRound },
             ] as const
           ).map(({ label, destination, icon: Icon }) => (
             <button
               key={label}
               className={tab === destination ? "nav active" : "nav"}
-              data-tour={destination === "Goals" ? "goals" : destination === "My journey" ? "journey" : destination === "Funds" ? "research" : destination === "Account" ? "profile" : destination === "Circles" ? "community" : "home"}
+              data-tour={destination === "Goals" ? "goals" : destination === "My journey" ? "journey" : destination === "Funds" ? "research" : destination === "Account" ? "profile" : "home"}
               onClick={() => { if(destination === "Account") setYouDetail("report"); setTab(destination); }}
             >
               <Icon size={20} />
               {label}
             </button>
           ))}
-          <button className="nav nav-create" data-tour="create" onClick={() => setModal("post")}>
-            <Camera size={20} />
-            Create a moment
-          </button>
         </nav>
         <div className="side-bottom">
           <div className="side-note">
@@ -838,14 +835,7 @@ export default function Stride() {
               <Sparkles size={20} />
               <span>Ask Bucks</span>
             </button>
-            <StrideGuidedTour signedIn={Boolean(user)} onSignIn={() => setModal("account")} onNavigate={(destination) => { setTab(destination); window.scrollTo({ top: 0 }); }} onCreateMoment={() => setModal("post")} />
-            <button
-              aria-label="Notifications"
-              className="icon-btn"
-              onClick={() => setModal("notifications")}
-            >
-              <Bell size={20} />
-            </button>
+            <StrideGuidedTour signedIn={Boolean(user)} onSignIn={() => setModal("account")} onNavigate={(destination) => { setTab(destination); window.scrollTo({ top: 0 }); }} />
             <button
               className="avatar dark"
               aria-label="Profile"
@@ -894,7 +884,6 @@ export default function Stride() {
               onGoals={() => { setTab("Goals"); window.scrollTo({ top: 0 }); }}
               onLearn={() => { setTab("Funds"); window.scrollTo({ top: 0 }); }}
               onReview={() => { setYouDetail("report"); setTab("Account"); window.scrollTo({ top: 0 }); }}
-              onCamera={() => setModal("post")}
             />
           ) : tab === "Account" ? youDetail === "account" ? (
             <ProfilePage
@@ -912,10 +901,6 @@ export default function Stride() {
               onName={setProfile}
               onIdentity={setProfilePicture}
               onGuide={() => setTab("Bucks")}
-              circles={() => {
-                setTab("Circles");
-                window.scrollTo({ top: 0 });
-              }}
             />
           ) : (
             <YouReport
@@ -933,7 +918,7 @@ export default function Stride() {
               notify={toast}
             />
           ) : tab === "Funds" ? (
-            <LearnHub onBucks={() => setTab("Bucks")} />
+            <StrideTrail embedded />
           ) : tab === "Goals" ? (
             <GoalsWorkspace workspace={workspaceTools.workspace} actions={workspaceTools} signedIn={Boolean(user)} onSignIn={() => setModal("account")} />
           ) : (
@@ -971,7 +956,7 @@ export default function Stride() {
                   </h1>
                   <p>
                     {(tab as Tab) === "Feed"
-                      ? "One clear move, your momentum, and the moments that keep the journey meaningful."
+                      ? "One clear move, your progress and the next useful question."
                       : tab === "My journey"
                         ? "Your progress is personal. Every small step counts."
                         : tab === "Discover"
@@ -979,14 +964,6 @@ export default function Stride() {
                           : "Find people who celebrate the habit, whatever the amount."}
                   </p>
                 </div>
-                <button
-                  className="camera-create"
-                  aria-label="Add journal entry"
-                  title="Add journal entry"
-                  onClick={() => setModal("post")}
-                >
-                  <Camera size={22} />
-                </button>
               </div>
               <div className={(tab as Tab) === "Feed" ? "columns" : "columns single-view"}>
                 <section className="main-column">
@@ -1213,7 +1190,6 @@ export default function Stride() {
                             { label: "Overview", icon: Activity },
                             { label: "Spending", icon: Wallet },
                             { label: "Investments", icon: Layers },
-                            { label: "Progress", icon: BookOpen },
                           ] as const
                         ).map(({ label, icon: Icon }) => (
                           <button
@@ -1229,7 +1205,8 @@ export default function Stride() {
                       </nav>
                       {journeySection === "Overview" ? (
                         <>
-                          <JourneyTimeline workspace={workspaceTools.workspace} onCamera={() => setModal("post")} />
+                          <JourneySnapshot workspace={workspaceTools.workspace} onGoals={() => setTab("Goals")} onBucks={() => setTab("Bucks")} />
+                          <JourneyTimeline workspace={workspaceTools.workspace} />
                           <section className="journey-overview-grid">
                             <button onClick={() => setJourneySection("Spending")}>
                               <span className="journey-overview-icon sage"><Wallet size={20} /></span>
@@ -1245,15 +1222,7 @@ export default function Stride() {
                               <p>Add existing holdings without exposing them socially.</p>
                               <span className="text-button">View investments <ArrowRight size={15} /></span>
                             </button>
-                            <button onClick={() => setJourneySection("Progress")}>
-                              <span className="journey-overview-icon lilac"><BookOpen size={20} /></span>
-                              <small>YOUR MONEY ARC</small>
-                              <h3>See the habits shaping your journey.</h3>
-                              <p>Progress without rankings, pressure, or lost streaks.</p>
-                              <span className="text-button">See progress <ArrowRight size={15} /></span>
-                            </button>
                           </section>
-                          <Bucks onAction={() => setTab("Bucks")} compact />
                         </>
                       ) : journeySection === "Spending" ? (
                         <JourneySpending
@@ -1269,10 +1238,7 @@ export default function Stride() {
                         />
                       ) : (
                         <>
-                          <HabitPassport
-                            research={() => setTab("Funds")}
-                            share={() => setModal("post")}
-                          />
+                          <HabitPassport research={() => setTab("Funds")} share={() => setTab("Bucks")} />
                           <ReviewToolkit
                             review={start}
                             guide={() => setTab("Bucks")}
@@ -1426,7 +1392,7 @@ export default function Stride() {
               { label: "Feed", display: "Today", icon: Home },
               { label: "Goals", display: "Goals", icon: Target },
               { label: "My journey", display: "Journey", icon: Activity },
-              { label: "Funds", display: "Learn", icon: BookOpen },
+              { label: "Funds", display: "Guide", icon: BookOpen },
               { label: "Account", display: "You", icon: UserRound },
             ] as const
           ).map((item) => {

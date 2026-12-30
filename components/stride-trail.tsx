@@ -20,15 +20,15 @@ const routes = [
     ],
   },
   {
-    id: "rhythm",
-    label: "I’m building rhythm",
-    title: "Make progress visible without chasing a streak.",
-    intro: "A steady month is made of small decisions. Use Stride to see what happened, record context and choose the next useful action.",
+    id: "holdings",
+    label: "I have holdings",
+    title: "Understand what you already hold.",
+    intro: "Bring your self-reported investments into view, see what is known and missing, then connect the picture to a goal.",
     icon: Footprints,
     stops: [
-      { title: "See today’s useful move", copy: "Today brings your goal, foundation and next action into one place so you can begin without scanning a feed.", action: "Open Today", href: "" },
-      { title: "Mark the action you chose", copy: "A connected habit can be checked off when you actually do it. Planned investment activity is not counted as completed.", action: "Open Goals", href: "#goals" },
-      { title: "Look back with context", copy: "Journey collects your check-ins, reviews and moments. You can see the story behind the numbers.", action: "See my journey", href: "#journey" },
+      { title: "Record what you can confirm", copy: "Add holdings you know to your private account. Stride labels these values as self-reported and leaves unknown details blank.", action: "View my holdings", href: "?journey=investments#journey" },
+      { title: "Ask what the picture shows", copy: "Bucks can explain dated observations from your saved holdings and point out missing context. It does not verify statements or choose investments.", action: "Ask Bucks", href: "#bucks" },
+      { title: "Tie it to your purpose", copy: "Compare the picture with one real goal and a repeatable habit, then decide what needs a closer conversation.", action: "Open Goals", href: "#goals" },
     ],
   },
   {
@@ -45,7 +45,7 @@ const routes = [
   },
 ] as const;
 
-export default function StrideTrail() {
+export default function StrideTrail({ embedded = false }: { embedded?: boolean }) {
   const [routeIndex, setRouteIndex] = useState(0);
   const [stopIndex, setStopIndex] = useState(0);
   const route = routes[routeIndex];
@@ -53,17 +53,17 @@ export default function StrideTrail() {
   const selectRoute = (index: number) => { setRouteIndex(index); setStopIndex(0); };
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("route");
-    const index = routes.findIndex((item) => item.id === requested);
+    const index = routes.findIndex((item) => item.id === (requested === "rhythm" ? "holdings" : requested));
     if (index >= 0) selectRoute(index);
   }, []);
 
-  return <main className={styles.page} id="main-content" tabIndex={-1}>
-    <div className={styles.topline}><a href={`${appBase}/`}>← Back to Stride</a><span>Stride field guide / 01</span></div>
+  return <section className={`${styles.page}${embedded ? ` ${styles.embedded}` : ""}`}>
+    {!embedded && <div className={styles.topline}><a href={`${appBase}/`}>← Back to Stride</a><span>Stride field guide / 01</span></div>}
     <section className={styles.hero} aria-labelledby="trail-title">
       <div className={styles.heroCopy}>
         <span className={styles.eyebrow}>A guide to your own pace</span>
         <h1 id="trail-title">There is more than one way <em>up the mountain.</em></h1>
-        <p>Stride helps you turn a financial goal into a practice you can return to. Pick the path that fits today, then take one useful step.</p>
+        <p>Choose a path through goals, saved holdings and Bucks. Each stop takes you to an action Stride can support today.</p>
         <a className={styles.heroLink} href="#choose-path">Choose your path <ArrowRight size={18} /></a>
       </div>
       <div className={styles.heroAside}><span>01 / 03</span><p>No perfect pace required.<br />Just a clear next move.</p></div>
@@ -72,7 +72,7 @@ export default function StrideTrail() {
     <section className={styles.mapSection} id="choose-path" aria-labelledby="choose-title">
       <div className={styles.sectionHead}><span className={styles.eyebrow}>Choose your route</span><h2 id="choose-title">Where are you today?</h2><p>You can switch routes at any time. This guide does not change or save your Stride data.</p></div>
       <div className={styles.routeTabs} aria-label="Choose a Stride journey">
-        {routes.map((item, index) => <a key={item.id} href={`${appBase}/guide/?route=${item.id}#choose-path`} className={index === routeIndex ? styles.selected : ""} aria-current={index === routeIndex ? "true" : undefined} onClick={(event) => { event.preventDefault(); selectRoute(index); window.history.replaceState(null, "", `?route=${item.id}#choose-path`); }}><item.icon size={19} aria-hidden="true" /><span>{item.label}</span><ArrowRight size={16} aria-hidden="true" /></a>)}
+        {routes.map((item, index) => <a key={item.id} href={embedded ? "#choose-path" : `${appBase}/guide/?route=${item.id}#choose-path`} className={index === routeIndex ? styles.selected : ""} aria-current={index === routeIndex ? "true" : undefined} onClick={(event) => { event.preventDefault(); selectRoute(index); if (!embedded) window.history.replaceState(null, "", `?route=${item.id}#choose-path`); }}><item.icon size={19} aria-hidden="true" /><span>{item.label}</span><ArrowRight size={16} aria-hidden="true" /></a>)}
       </div>
 
       <div className={styles.mapLayout}>
@@ -94,6 +94,6 @@ export default function StrideTrail() {
       </div>
     </section>
 
-    <section className={styles.close}><span className={styles.eyebrow}>The view from here</span><h2>Your path can change.<br />Your progress still counts.</h2><p>Keep the goal honest, the action manageable and the learning tied to a decision. Stride is a planning and reflection space; it does not place investments or promise returns.</p><a href={`${appBase}/`}>Open Stride <ArrowRight size={18} /></a></section>
-  </main>;
+    <section className={styles.close}><span className={styles.eyebrow}>The view from here</span><h2>Your path can change.<br />Your progress still counts.</h2><p>Keep the goal honest, confirm what you know about your holdings and use Bucks to explain the next question. Stride does not verify statements, place investments or promise returns.</p><a href={`${appBase}/`}>Open Stride <ArrowRight size={18} /></a></section>
+  </section>;
 }
