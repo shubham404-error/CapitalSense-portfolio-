@@ -26,7 +26,8 @@
     "test:holdings-storage": "node tests/holdings-storage.cjs",
     "test:manual-holdings": "node tests/manual-holdings.cjs",
     "test:expenses": "node tests/expense-tracker.cjs",
-    "test:shell": "node tests/stride-shell.cjs && node tests/stride-workspace.cjs && node tests/stride-db.cjs"
+    "test:shell": "node tests/stride-shell.cjs && node tests/stride-workspace.cjs && node tests/stride-db.cjs",
+    "test:workspace-flow": "node tests/stride-workspace-flow.cjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
