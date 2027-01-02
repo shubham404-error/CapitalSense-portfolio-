@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'CapitalSense Products | Investing Habits and Market Research',
-  description: 'Build investing habits with Stride and research markets with BhavCheck.',
+  title: 'CapitalSense Products | Goals and Evidence-Based Research',
+  description: 'Build goals and habits with Stride. Research stocks, IPOs and mutual funds with BhavCheck.',
 };
 
 const products = [
@@ -21,20 +21,20 @@ const products = [
     number: '01',
     name: 'Stride',
     tone: 'stride',
-    eyebrow: 'BUILD YOUR INVESTING PRACTICE',
-    headline: 'Make learning and consistency easier to keep.',
-    description: 'Reflect, learn, research and track your journey in a more engaging, social experience without turning money into a flex.',
-    useWhen: 'You want to learn, build a repeatable habit and make progress feel tangible without performance theatre.',
-    firstStep: 'Start with your investing vibe check.',
-    role: 'Stride turns intention into a practice you can return to.',
+    eyebrow: 'YOUR PRIVATE GOALS AND HABITS SPACE',
+    headline: 'Give your goals a place to grow.',
+    description: 'Set goals, check in on your habits and see your journey in one private space. Bucks explains your starting point in plain language.',
+    useWhen: 'You want a clearer picture of your goals, a repeatable routine and a place to see your progress.',
+    firstStep: 'Explore goals and your daily check-in.',
+    role: 'Stride connects your goals and daily practice.',
     href: '/stride/',
     action: 'Move with Stride',
     logo: '/brand/stride-logo.svg',
     icon: Footprints,
     features: [
-      { icon: CheckCircle2, title: 'Know your starting point', copy: 'Use a short check-in to reflect on your preferences, confidence and context.' },
-      { icon: BookOpenCheck, title: 'Learn through action', copy: 'Research funds, revisit practical lessons and keep the reasoning close.' },
-      { icon: Footprints, title: 'Track the journey', copy: 'Save private moments and share progress only when it adds meaning.' },
+      { icon: CheckCircle2, title: 'Set a goal', copy: 'Give your plan an amount, a timeframe and a reason that matters to you.' },
+      { icon: BookOpenCheck, title: 'Understand your starting point', copy: 'Use Bucks for a plain-language explanation of your saved goals and financial foundations.' },
+      { icon: Footprints, title: 'Keep showing up', copy: 'Check in on habits and revisit your journey privately as life changes.' },
     ],
   },
   {
@@ -43,9 +43,9 @@ const products = [
     tone: 'bhavcheck',
     eyebrow: 'RESEARCH MARKETS WITH CONTEXT',
     headline: 'Look beyond the price and investigate the evidence.',
-    description: 'Read the market environment, discover leadership and examine companies with visible data, sources and freshness.',
-    useWhen: 'A stock, sector or market move has your attention and you want evidence before forming a view.',
-    firstStep: 'Start with the market, a screen or a company.',
+    description: 'Investigate stocks, IPOs and mutual funds with dated facts, visible sources and side-by-side comparisons.',
+    useWhen: 'A stock, IPO or fund has your attention and you want evidence before forming a view.',
+    firstStep: 'Explore a stock, IPO or mutual fund.',
     role: 'BhavCheck narrows noise into questions worth researching.',
     href: '/bhavcheck/',
     action: 'Research with BhavCheck',
@@ -53,8 +53,8 @@ const products = [
     icon: ChartNoAxesCombined,
     features: [
       { icon: ChartNoAxesCombined, title: 'Read the environment', copy: 'See market structure, breadth and alignment before focusing on a ticker.' },
-      { icon: Search, title: 'Find leadership', copy: 'Explore sectors, relative strength and screens to focus your attention.' },
-      { icon: ShieldCheck, title: 'Inspect the evidence', copy: 'Examine companies with visible sources, data freshness and clear limits.' },
+      { icon: Search, title: 'Explore more than stocks', copy: 'Open IPO evidence and mutual fund data alongside company research.' },
+      { icon: ShieldCheck, title: 'Compare with context', copy: 'Place IPOs or funds side by side, with visible sources, dates and limits.' },
     ],
   },
 ];
@@ -66,7 +66,7 @@ export default function Products() {
         <header className="products-revamp-hero">
           <span className="eyebrow">THE CAPITALSENSE ECOSYSTEM</span>
           <h1>One financial life.<br /><em>Two ways to explore it.</em></h1>
-          <p className="page-lead">Build a better investing practice and research markets with context. Start with the question that matters today, then move between products as that question changes.</p>
+          <p className="page-lead">Give your goals and habits a private home, or research stocks, IPOs and mutual funds with evidence. Start with the question that matters today.</p>
           <nav className="products-revamp-jumps" aria-label="Choose a CapitalSense product">
             {products.map(({ name, eyebrow, icon: Icon }) => (
               <a href={`#${name.toLowerCase()}`} key={name}>
@@ -83,7 +83,7 @@ export default function Products() {
             <span className="eyebrow">TWO COMPLEMENTARY TOOLS</span>
             <h2 id="system-map-title">Your context stays central.</h2>
           </div>
-          <p>Use Stride to build a routine you can stick with. When a market move catches your eye, open BhavCheck to examine the evidence.</p>
+          <p>Use Stride to work on goals and habits. When an investment catches your eye, open BhavCheck to examine the evidence.</p>
         </section>
 
         <div className="products-revamp-list">

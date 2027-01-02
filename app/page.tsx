@@ -21,7 +21,7 @@ import { YouTubeStory } from '@/components/youtube-story';
 
 export const metadata = {
   title: 'CapitalSense | Clarity before action',
-  description: 'A connected financial clarity ecosystem for planning your money, building investing habits, researching markets and accessing human support when needed.',
+  description: 'Start a conversation about your financial goals, build steadier habits in Stride, and research stocks, IPOs and mutual funds with BhavCheck.',
   alternates: { canonical: '/' },
 };
 
@@ -67,10 +67,10 @@ const products = [
   {
     number: '01',
     name: 'Stride',
-    eyebrow: 'BUILD YOUR INVESTING PRACTICE',
-    title: 'Make learning and consistency easier to keep.',
-    description: 'Reflect, learn, research and track your journey in a more engaging, social experience without turning money into a flex.',
-    outcome: 'Start with your investing vibe check.',
+    eyebrow: 'YOUR PRIVATE GOALS AND HABITS SPACE',
+    title: 'Give your goals a place to grow.',
+    description: 'Set goals, check in on your habits and follow your progress in a private space. Bucks helps explain your starting point in plain language.',
+    outcome: 'Explore goals and your daily check-in.',
     href: '/stride/',
     action: 'Move with Stride',
     icon: Footprints,
@@ -82,8 +82,8 @@ const products = [
     name: 'BhavCheck',
     eyebrow: 'RESEARCH MARKETS WITH CONTEXT',
     title: 'Look beyond the price and investigate the evidence.',
-    description: 'Read the market environment, discover leadership and examine companies with visible data, sources and freshness.',
-    outcome: 'Start with the market, a screen or a company.',
+    description: 'Explore stocks, IPOs and mutual funds with sourced facts, dated data and side-by-side comparisons. Follow the evidence from market view to individual research.',
+    outcome: 'Explore a stock, IPO or mutual fund.',
     href: '/bhavcheck/',
     action: 'Research with BhavCheck',
     icon: ChartNoAxesCombined,
@@ -120,11 +120,11 @@ export default function Home() {
       </div>
       <div className="container hero-content">
         <span className="kicker hero-kicker">● &nbsp; CAPITALSENSE / FINANCIAL CLARITY ECOSYSTEM</span>
-        <h1>Money decisions<br /><em>are connected.</em><br />Your tools should<br /><em>be too.</em></h1>
-        <p className="hero-copy">Build better investing habits and research markets with context inside one ecosystem designed to help you understand before you act.</p>
+        <h1>Make sense of<br /><em>your money.</em><br />Move forward<br /><em>with clarity.</em></h1>
+        <p className="hero-copy">Bring us your financial question. Explore evidence with BhavCheck, build steadier goals and habits with Stride, and talk to a person when you need support.</p>
         <div className="hero-actions">
-          <Link className="button primary hero-primary" href="#ecosystem">Explore the ecosystem <ArrowRight size={16} /></Link>
-          <Link className="button quiet" href="#start-here">Choose where to begin <ArrowRight size={16} /></Link>
+          <Link className="button primary hero-primary" href="/services">Talk about your goals <ArrowRight size={16} /></Link>
+          <Link className="button quiet" href="#ecosystem">Explore the tools <ArrowRight size={16} /></Link>
         </div>
         <div className="hero-foot"><span>PLAN / PRACTICE / RESEARCH</span><span className="scroll-cue"><i /> YOU KEEP THE JUDGEMENT</span></div>
       </div>
@@ -184,7 +184,7 @@ export default function Home() {
 
     <section className="section ecosystem-products" id="ecosystem">
       <div className="container">
-        <div className="ecosystem-heading" data-reveal="up"><SectionHeading eyebrow="ONE ECOSYSTEM / TWO STARTING POINTS" title="Start with the question that matters today." description="Each product focuses on a different part of the same financial life. Use one or move between them as your question changes." /><Link className="text-link" href="/products">See the complete product overview <ArrowUpRight size={15} /></Link></div>
+        <div className="ecosystem-heading" data-reveal="up"><SectionHeading eyebrow="ONE ECOSYSTEM / TWO STARTING POINTS" title="Start with the question that matters today." description="Stride gives your goals and habits a private home. BhavCheck helps you investigate stocks, IPOs and mutual funds. Human support is here when you want to talk it through." /><Link className="text-link" href="/products">See the complete product overview <ArrowUpRight size={15} /></Link></div>
         <div className="ecosystem-product-grid">
           {products.map(({ number, name, eyebrow, title, description, outcome, href, action, icon: Icon, tone, logo }, index) => <article className={`ecosystem-product-card ${tone}`} key={name} data-reveal="up" style={{ '--reveal-delay': `${index * 110}ms` } as React.CSSProperties}>
             <div className="product-card-head"><span>{number}</span><Icon size={26} /></div>
@@ -242,8 +242,8 @@ export default function Home() {
       <div className="container" data-reveal="up">
         <span className="eyebrow">START WITH YOUR QUESTION</span><h2>You do not need to know<br />which product you need.</h2><p>Choose what you want to understand. Your starting point can change as your financial life changes.</p>
         <div className="start-chooser">
-          <Link href="/stride/"><Footprints size={20} /><span><small>I want to improve</small><strong>my investing habits</strong></span><ArrowUpRight size={17} /></Link>
-          <Link href="/bhavcheck/"><ChartNoAxesCombined size={20} /><span><small>I want to research</small><strong>markets and companies</strong></span><ArrowUpRight size={17} /></Link>
+          <Link href="/stride/"><Footprints size={20} /><span><small>I want to work on</small><strong>my goals and habits</strong></span><ArrowUpRight size={17} /></Link>
+          <Link href="/bhavcheck/"><ChartNoAxesCombined size={20} /><span><small>I want to research</small><strong>stocks, IPOs and funds</strong></span><ArrowUpRight size={17} /></Link>
           <Link href="/services"><ShieldCheck size={20} /><span><small>I want human support with</small><strong>my mutual-fund questions</strong></span><ArrowUpRight size={17} /></Link>
         </div>
       </div>

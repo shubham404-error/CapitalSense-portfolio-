@@ -14,8 +14,8 @@ const principles = [
 ];
 
 const ecosystemRoles = [
-  ['Stride', 'Build your investing practice', 'Learn, reflect and build consistency through an experience designed around behaviour rather than performance theatre.'],
-  ['BhavCheck', 'Research with context', 'Explore markets and companies with structured evidence, visible sources and clear data freshness.'],
+  ['Stride', 'Work on goals and habits', 'Set goals, check in on habits and revisit your journey in a private space.'],
+  ['BhavCheck', 'Research with context', 'Explore stocks, IPOs and mutual funds with structured evidence, comparisons, visible sources and dated data.'],
   ['Human support', 'Talk when a tool is not enough', 'Discuss mutual-fund questions and portfolio understanding within a clearly disclosed service and regulatory scope.'],
 ];
 

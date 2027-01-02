@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: 'CapitalSense | Plan, practise and research with clarity',
     template: '%s | CapitalSense'
   },
-  description: 'A connected financial clarity ecosystem for Indian investors. Build better investing habits with Stride and research markets with BhavCheck.',
+  description: 'Talk about your financial goals, build steadier habits with Stride, and research stocks, IPOs and mutual funds with BhavCheck.',
   applicationName: 'CapitalSense',
   authors: [{ name: 'CapitalSense', url: 'https://capitalsense.trade/' }],
   creator: 'CapitalSense',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     title: 'CapitalSense | Clarity before action',
-    description: 'Plan your money, build investing habits and research markets with connected tools that keep your judgement in the loop.',
+    description: 'Talk about your goals, use Stride to build habits, and research stocks, IPOs and mutual funds with BhavCheck.',
     url: '/',
     siteName: 'CapitalSense',
     locale: 'en_IN',

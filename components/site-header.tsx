@@ -61,7 +61,7 @@ export function SiteHeader() {
         <div className="nav-actions">
           <ThemeToggle />
           <AccountControl />
-          <Link className="nav-cta" href="/products">Explore products</Link>
+          <Link className="nav-cta" href="/services">Talk to us</Link>
           <button
             ref={menuButton}
             className="mobile-menu icon-button"
@@ -79,7 +79,7 @@ export function SiteHeader() {
           {links.map(([href, label]) => (
             <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</Link>
           ))}
-          <Link className="mobile-whatsapp" href="/products">Explore products</Link>
+          <Link className="mobile-whatsapp" href="/services">Talk to us</Link>
         </nav>
       )}
     </header>
