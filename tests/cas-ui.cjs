@@ -1,0 +1,28 @@
+const {chromium}=require('@playwright/test');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ const pdfPage=await browser.newPage();
+ await pdfPage.setContent('<pre style="font-size:12px">Consolidated Account Statement as on 15-Nov-2026\nFolio No: 12345678 / 90 PAN: ABCDE1234F\nHINFG - Example Balanced Fund - Direct Plan - Growth - ISIN: INF179K01GF8 Registrar : CAMS\nClosing Unit Balance: 50.166\nNAV on 15-Nov-2026: INR 112.1222\nTotal Cost Value: INR 4,700.00\nMarket Value on 15-Nov-2026: INR 5,624.71</pre>');
+ const pdf=await pdfPage.pdf();await pdfPage.close();
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ const user={id:'11111111-1111-1111-1111-111111111111',email:'tester@example.com',aud:'authenticated',role:'authenticated',app_metadata:{provider:'email'},user_metadata:{},created_at:new Date().toISOString()};
+ const enc=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
+ await page.addInitScript(session=>localStorage.setItem('sb-qmjtmrvrkvmbyfpsapsp-auth-token',JSON.stringify(session)),{access_token:enc({alg:'HS256',typ:'JWT'})+'.'+enc({sub:user.id,exp:Math.floor(Date.now()/1000)+3600})+'.test',refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user});
+ const manualId='22222222-2222-2222-2222-222222222222';const rows=new Map([[manualId,{id:manualId,user_id:user.id,payload:{id:manualId,name:'Existing manual holding',kind:'lumpsum',invested:1000,date:'2026-11-01',sipAmount:null,sipDay:null,status:'stopped',value:null,asOf:''}}]]);let writes=0;
+ await page.route('https://qmjtmrvrkvmbyfpsapsp.supabase.co/**',async route=>{const req=route.request(),path=new URL(req.url()).pathname;let body=null;if(path.endsWith('/user'))body=user;if(path.endsWith('/manual_holdings')){if(req.method()==='POST'){const items=Array.isArray(req.postDataJSON())?req.postDataJSON():[req.postDataJSON()];for(const item of items){assert.equal(item.user_id,user.id);assert(!JSON.stringify(item).includes('ABCDE1234F'));assert(!JSON.stringify(item).includes('12345678'));rows.set(item.id,item);}writes++;body=items;}else if(req.method()==='GET')body=[...rows.values()];else if(req.method()==='DELETE'){rows.clear();body=null;}}await route.fulfill({json:body})});
+ await page.goto((process.env.BASE_URL||'http://127.0.0.1:4174/stride/')+'?journey=investments#journey');
+ await page.getByLabel('Choose CAS PDF').setInputFiles({name:'synthetic-cas.pdf',mimeType:'application/pdf',buffer:pdf});
+ await page.getByRole('region',{name:'Review CAS holdings'}).waitFor({timeout:15000});
+ assert.equal(await page.getByRole('region',{name:'Review CAS holdings'}).getByRole('article').count(),1);
+ assert.equal(writes,0,'review must not write account data');
+ await page.getByRole('button',{name:'Confirm and save CAS holdings'}).click();
+ await page.getByText('CAS values saved. Existing manual holdings were kept.').waitFor();
+ assert.equal(writes,1);assert.equal(rows.size,2);assert.equal(rows.get(manualId).payload.name,'Existing manual holding');
+ const saved=[...rows.values()].find(row=>row.id!==manualId).payload;assert.equal(saved.value,5624.71);assert.equal(saved.invested,4700);assert.equal(saved.source,'cas');assert.equal(saved.asOf,'2026-11-15');
+ await page.reload();await page.getByRole('heading',{name:'Example Balanced Fund - Direct Plan - Growth'}).waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.evaluate(()=>document.documentElement.setAttribute('data-theme','dark'));
+ const style=await page.locator('.cas-import').evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color}));assert.notEqual(style.background,style.color);
+ await browser.close();console.log('PASS: local CAS PDF extraction, review without writes, private save/reload, mobile layout and dark mode.');
+})().catch(e=>{console.error(e);process.exit(1)});

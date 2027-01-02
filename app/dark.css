@@ -46,6 +46,11 @@ html[data-theme="dark"] .workspace .secondary { background: #3b4c3d; color: #f1f
 html[data-theme="dark"] :is(.habit-passport,.review-toolkit,.launch-guide,.passport-stats > div,.manual-storage,.holding-form) { background: #202d24; color: #f1f2ed; border-color: #465448; }
 html[data-theme="dark"] :is(.manual-holdings h2,.manual-holdings h3,.launch-section-title h2,.passport-empty h3,.launch-guide h3,.passport-stats strong) { color: #f1f2ed; }
 html[data-theme="dark"] :is(.manual-storage,.passport-stats span,.habit-passport small,.review-toolkit small,.launch-guide p) { color: #c5cec3; }
+html[data-theme="dark"] :is(.cas-import,.cas-review,.cas-rows article){background:#26362b;border-color:#526558;color:#f1f2ed}
+html[data-theme="dark"] :is(.cas-import p,.cas-review p,.cas-rows .field){color:#d3ded1}
+html[data-theme="dark"] .cas-rows article>strong{color:#ffc19e}
+html[data-theme="dark"] .cas-message{background:#354b3a;color:#e4f1df}
+html[data-theme="dark"] .cas-warning{background:#4d392a;color:#ffe2cc;border-color:#e89b70}
 html[data-theme="dark"] :is(.habit-passport summary,.review-toolkit summary) { color: #f1f2ed; border-color: #465448; }
 @media(max-width:1000px) {
   .workspace > header .header-actions > .avatar.dark { display: none; }

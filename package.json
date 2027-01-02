@@ -26,6 +26,7 @@
     "test:launch-journey": "node tests/launch-journey.cjs",
     "test:holdings-storage": "node tests/holdings-storage.cjs",
     "test:manual-holdings": "node tests/manual-holdings.cjs",
+    "test:cas": "node tests/cas-import.cjs",
     "test:expenses": "node tests/expense-tracker.cjs",
     "test:shell": "node tests/stride-shell.cjs && node tests/stride-workspace.cjs && node tests/stride-db.cjs",
     "test:workspace-flow": "node tests/stride-workspace-flow.cjs"
@@ -37,6 +38,7 @@
     "@supabase/supabase-js": "^2.118.0",
     "lucide-react": "^0.468.0",
     "next": "16.4.6",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
