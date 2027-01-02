@@ -3,7 +3,7 @@ import StrideTrail from "../../components/stride-trail";
 
 export const metadata: Metadata = {
   title: "Find your path | Stride guide",
-  description: "Three practical routes through Stride: start a goal, understand saved holdings, or find your footing after a difficult month.",
+  description: "Four practical routes and a feature map for Stride: goals, habits, spending, CAS holdings, Bucks and account controls.",
   alternates: { canonical: "/stride/guide/" },
 };
 

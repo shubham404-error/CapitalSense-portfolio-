@@ -105,6 +105,8 @@ Manual holdings in Journey are self-reported private Supabase rows with owner-on
 
 Journey → Investments also offers a Paisaan-derived CAMS/KFintech CAS PDF import. PDF extraction and password handling run in the browser; users review scheme names, invested amounts, valuations and dates before saving only confirmed fund totals into the existing owner-only `manual_holdings` table. The raw PDF, PAN and folio numbers are not stored. A later import updates prior CAS rows by ISIN and keeps manually entered rows. This is a self-reported snapshot, not a live valuation or a verified transaction history. Run `npm run test:cas` for parser fixtures and `node tests/cas-ui.cjs` against a local `/stride/` static preview for the synthetic PDF journey.
 
+The Guide tab and `/stride/guide/` share four paths through the current product: getting started, reviewing holdings, building an everyday routine and resetting after a difficult month. Its feature map links to Today, Goals, Journey spending, investments/CAS, progress, Bucks, the coverage report and account controls. Bucks uses one lightweight SVG mascot with CSS motion that stops when the device requests reduced motion. The current Today screen includes a direct Bucks invitation.
+
 Support FAQs and a user-initiated WhatsApp draft point to +91 8850405723, supplied by the operator. Drafts contain only an issue category, not private account data. Sample feed entries and sample circle listings were removed. Personal journals remain session-only unless the user explicitly publishes a revocable shared link; demo fund baskets remain separately labelled previews.
 
 ## Apple Silicon development

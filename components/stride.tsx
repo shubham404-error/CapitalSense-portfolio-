@@ -332,7 +332,12 @@ export default function Stride() {
       if (destination) setTab(destination);
       if (window.location.hash === "#account") setYouDetail("account");
       if (window.location.hash === "#you") setYouDetail("report");
-      if (window.location.hash === "#journey" && new URLSearchParams(window.location.search).get("journey") === "investments") setJourneySection("Investments");
+      if (window.location.hash === "#journey") {
+        const section = new URLSearchParams(window.location.search).get("journey");
+        if (section === "investments") setJourneySection("Investments");
+        if (section === "spending") setJourneySection("Spending");
+        if (section === "progress") setJourneySection("Progress");
+      }
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -883,6 +888,7 @@ export default function Stride() {
               onSignIn={() => setModal("account")}
               onGoals={() => { setTab("Goals"); window.scrollTo({ top: 0 }); }}
               onLearn={() => { setTab("Funds"); window.scrollTo({ top: 0 }); }}
+              onBucks={() => { setTab("Bucks"); window.scrollTo({ top: 0 }); }}
               onReview={() => { setYouDetail("report"); setTab("Account"); window.scrollTo({ top: 0 }); }}
             />
           ) : tab === "Account" ? youDetail === "account" ? (
@@ -975,7 +981,7 @@ export default function Stride() {
                         account={() => setTab("Account")}
                         research={() => setTab("Funds")}
                       />
-                      <Bucks onAction={start} />
+                      <Bucks onAction={() => { setTab("Bucks"); window.scrollTo({ top: 0 }); }} />
                       <div className="hero-card legacy-home-hero" aria-hidden="true">
                         <div className="hero-copy">
                           <span className="pill">

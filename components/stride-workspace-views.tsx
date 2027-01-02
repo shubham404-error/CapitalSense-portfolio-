@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BookOpen, Check, ChevronRight, CircleAlert, Compass, Flag, RefreshCw, ShieldCheck, Sparkles, Target, Wallet } from "lucide-react";
 import { coverage, foundationAssessment, inr, nextSmartQuestion, projectGoal, todayPriority, type Foundation, type Goal, type Habit, type Workspace } from "../lib/stride-domain";
 import styles from "./stride-workspace-views.module.css";
+import BucksMascot from "./bucks-mascot";
 
 type Actions={saving:boolean;message:string;setMessage:(message:string)=>void;updateFoundation:(value:Foundation)=>Promise<void>;upsertGoal:(value:Partial<Goal>&Pick<Goal,"name"|"target"|"deadline"|"currentSavings"|"monthlyContribution">)=>Promise<Goal|undefined>;upsertHabit:(value:Partial<Habit>&Pick<Habit,"name"|"targetAction">)=>Promise<Habit|undefined>;markDone:(id:string)=>Promise<void>;completeReview:()=>Promise<void>};
 const money=(value:string)=>Math.max(0,Number(value.replace(/,/g,""))||0);
 const futureDate=()=>{const date=new Date();date.setFullYear(date.getFullYear()+5);return date.toISOString().slice(0,10)};
 
-export function TodayView({workspace,actions,onGoals,onLearn,onReview,onSignIn,signedIn}:{workspace:Workspace;actions:Actions;onGoals:()=>void;onLearn:()=>void;onReview:()=>void;onSignIn:()=>void;signedIn:boolean}){
+export function TodayView({workspace,actions,onGoals,onLearn,onReview,onBucks,onSignIn,signedIn}:{workspace:Workspace;actions:Actions;onGoals:()=>void;onLearn:()=>void;onReview:()=>void;onBucks:()=>void;onSignIn:()=>void;signedIn:boolean}){
   const priority=todayPriority(workspace);const assessment=foundationAssessment(workspace.foundation);const habit=priority.habitId?workspace.habits.find(item=>item.id===priority.habitId):null;
   const act=()=>{if(priority.kind==="habit"&&habit)void actions.markDone(habit.id);else onGoals()};
   return <WorkspacePage eyebrow="Today" title="One useful move. Then get on with your day." intro="Stride connects your goals, financial habits and learning so the next action stays clear.">
@@ -17,6 +18,7 @@ export function TodayView({workspace,actions,onGoals,onLearn,onReview,onSignIn,s
       <article className={styles.priority}><span className={styles.kicker}>{priority.eyebrow}</span><h2>{priority.title}</h2><p>{priority.reason}</p><button className={styles.primary} onClick={act}>{priority.action}<ArrowRight size={17}/></button></article>
       <article className={styles.pulse}><span className={styles.kicker}>Your base</span><div className={styles.pulseTop}><strong>{assessment.state}</strong><ShieldCheck size={24}/></div><p>{assessment.known?`${assessment.coverage.toFixed(1)} months of essential commitments are currently covered.`:"Answer only the foundation questions that can change your next move."}</p><button className={styles.link} onClick={onGoals}>Review foundation <ChevronRight size={16}/></button></article>
     </section>
+    <section className={styles.bucksInvitation} aria-labelledby="today-bucks-title"><div className={styles.bucksArt}><BucksMascot compact/></div><div><span className={styles.kicker}>Bucks · your private sidekick</span><h2 id="today-bucks-title">Got a question about your next move?</h2><p>Ask Bucks to explain your saved goals, habits or holdings, and choose a related question to keep going.</p></div><button className={styles.primary} onClick={onBucks}>Ask Bucks <ArrowRight size={17}/></button></section>
     <section className={styles.todayRow}>
       <button className={styles.smallCard} onClick={onGoals}><Target/><span><b>Build a goal</b><small>Give your next habit a reason and a clear path.</small></span></button>
       <button className={styles.smallCard} onClick={onLearn}><BookOpen/><span><b>Open the Guide</b><small>Choose a path through the actions Stride supports.</small></span></button>
