@@ -144,3 +144,5 @@ html[data-theme="dark"] .ecosystem-switcher{--switch-bg:rgba(30,37,31,.76);--swi
 @media(max-width:620px){.ecosystem-switcher{width:calc(100% - 20px);max-width:none;padding:4px 6px;gap:0}}
 @media(prefers-reduced-transparency:reduce){.ecosystem-switcher{background:#fffbf7;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-theme="dark"] .ecosystem-switcher{background:#1e251f}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ecosystem-switcher{background:#fffbf7}html[data-theme="dark"] .ecosystem-switcher{background:#1e251f}}
+html[data-theme="dark"] .saved-banner{background:#26392c;border-color:#526852;color:#ecf4e8}
+html[data-theme="dark"] .saved-banner .text-button{color:#d7ebd1}
